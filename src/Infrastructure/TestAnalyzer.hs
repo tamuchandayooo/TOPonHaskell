@@ -4,8 +4,12 @@ module Infrastructure.TestAnalyzer where
 
 import Data.Text (Text,pack)
 import Data.Maybe (mapMaybe)
+import Data.Maybe (catMaybes)
+import Data.List (sortOn)
+import Data.Ord (Down(..))
 import Text.Show.Pretty (ppShow)
 import Language.Haskell.Exts
+
 import Domain.TestInfo
 import Infrastructure.Logger (putErrorLog)
 import Infrastructure.FileManager (insertLine, insertLineInFile)
@@ -174,24 +178,45 @@ extractTestsFromPath path = do
         Right decls -> do
             let rhs = extractRhs (extractSpecTypeFromDecl decls) decls
             case rhs of
-                [] -> putErrorLog "No RHS found"
-                rs -> mapM_ oneTest rs
+                [] -> pure $ []
+                rs -> catMaybes <$> mapM oneTest rs
 
-        Left err -> putErrorLog (show err)
+        Left err -> do
+            putErrorLog err
+            pure $ []
     where
         oneTest r =
             case getExpFromRhs r of
-                Right ex -> putStrLn $ show $ (extractTests ex [])
-                Left  er -> putErrorLog (show er)
+                Right ex -> pure $ Just (extractTests ex [])
+                Left  er -> pure $ Nothing
 
+-- it :: TestInfo
 insertInfo :: FilePath -> TestInfo -> IO ()
 insertInfo path info = do
-    insertLineInFile (testStartLine info) (infoTxt) path
+    insertLineInFile (testEndLine info) (infoTxt) path
     where
-        infoTxt = "{-"
-               <> "input     : " <> (input info) <> "\n"
-               <> "expected  : " <> (expected info) <> "\n"
-               <> "assertion : " <> (assertion info) <> "\n"
-               <> "-}"
+        infoTxt = "---------------------------------------------\n"
+               <> "-- input     : " <> (input info) <> "\n"
+               <> "-- expected  : " <> (expected info) <> "\n"
+               <> "-- assertion : " <> (assertion info) <> "\n"
+               <> "---------------------------------------------"
+
+-- [it, it, ...] :: [TestInfo]
+insertInfoFromSpec :: FilePath -> [TestInfo] -> IO ()
+insertInfoFromSpec path infos = mapM_ (insertInfo path) sortedInfos
+    where
+        sortedInfos = sortOn (Down . testEndLine) infos
+
+-- [spec, spec, ...] :: [[TestInfo]]
+insertInfoFromFile :: FilePath -> [[TestInfo]] -> IO ()
+insertInfoFromFile path fileInfos = mapM_ (insertInfo path) sortedInfos
+    where
+        sortedInfos = sortOn (Down . testEndLine) (concat fileInfos)
+
+extractAndInsertInfos :: FilePath -> IO ()
+extractAndInsertInfos path = do
+    fileInfos <- extractTestsFromPath path
+    insertInfoFromFile path fileInfos
+
 
 ------------------------------------------------------------------------------------------------------

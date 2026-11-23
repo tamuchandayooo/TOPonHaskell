@@ -10,7 +10,13 @@ insertLine :: Int -> T.Text -> T.Text -> T.Text
 insertLine row newLine txt =
     let ls = T.lines txt
         (before, after) = splitAt (row - 1) ls
-    in T.intercalate "\n" (before ++ [newLine] ++ after)
+
+        indent = case reverse before of
+          (prevLine:_) -> T.takeWhile (`elem` [' ', '\t']) prevLine
+          []           -> ""
+        indentedLine = indent <> T.replace "\n" ("\n" <> indent) newLine
+
+    in T.intercalate "\n" (before ++ [indentedLine] ++ after)
 
 insertLineInFile :: Int -> T.Text -> FilePath -> IO ()
 insertLineInFile row newLine path = do
