@@ -8,7 +8,7 @@ import Domain.ModuleInfo
 import Infrastructure.ImportAnalyzer
 
 extractModulesImport :: [ModuleInfo] -> IO ([Text])
-extractModulesImport moduleInfo = fmap (concat . nub) $ mapM extractImports implPathes
+extractModulesImport moduleInfo = fmap (nub . concat) $ mapM extractImports implPathes
     where
         implPathes :: [FilePath]
         implPathes = map implPath moduleInfo
