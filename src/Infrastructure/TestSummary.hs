@@ -13,6 +13,7 @@ import qualified Data.Map.Strict as Map
 import Data.List (foldl')
 
 import System.Exit (exitFailure)
+import System.FilePath
 
 import Text.Show.Pretty (ppShow)
 
@@ -24,8 +25,6 @@ import Infrastructure.Logger
 -- ========================================
 -- メイン処理
 -- ========================================
-
-otamesi = testSummary "test\\Main.hs"
 
 testSummary :: FilePath -> IO ()
 testSummary path = do
@@ -54,6 +53,30 @@ testSummary path = do
     -- 元のファイルを上書き
     TIO.writeFile path annotatedSource
 
+
+testSummaryOutput :: FilePath -> IO ()
+testSummaryOutput path = do
+
+    -- 元のソースコードを読み込む
+    source <- TIO.readFile path
+    -- 前回生成した要約コメントを除去
+    let cleanSource = removeGeneratedSummaryComments source
+    -- ソースコードをASTに変換
+    let parseRes = parseFileContents (T.unpack cleanSource)
+
+    decls <-
+        case extractDecl parseRes of
+            Right decl -> pure decl
+            Left err -> do
+                putErrorLog err
+                exitFailure
+
+    -- Specの右辺を取得
+    let specExp = extractSpecRhs decls
+    -- ソース位置付きのTestSummaryを取得
+    let summaries = extractTestSummaryWithLocation specExp
+    -- 要約結果を出力
+    fileOutput ((dropExtension path) ++ (T.unpack "Summary") ++ ".txt") $ (T.pack $ ppShow summaries)
 
 -- ========================================
 -- 生成コメントの識別子
