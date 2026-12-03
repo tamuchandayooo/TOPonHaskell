@@ -12,11 +12,18 @@ insertLine row newLine txt =
         (before, after) = splitAt (row - 1) ls
 
         indent = case reverse before of
-          (prevLine:_) -> T.takeWhile (`elem` [' ', '\t']) prevLine
-          []           -> ""
-        indentedLine = indent <> T.replace "\n" ("\n" <> indent) newLine
+            (prevLine:_) -> T.takeWhile (`elem` [' ', '\t']) prevLine
+            []           -> ""
 
-    in T.intercalate "\n" (before ++ [indentedLine] ++ after)
+        commentLines =
+            map addCommentPrefix (T.lines newLine)
+
+        addCommentPrefix line
+            | T.stripStart line == "" = indent <> "--"
+            | T.isPrefixOf "--" (T.stripStart line) = indent <> line
+            | otherwise = indent <> "-- " <> T.stripStart line
+
+    in T.intercalate "\n" (before ++ commentLines ++ after)
 
 insertLineInFile :: Int -> T.Text -> FilePath -> IO ()
 insertLineInFile row newLine path = do

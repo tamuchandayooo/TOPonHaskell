@@ -1,5 +1,6 @@
 .stack-work/
 *~
 TOPonHaskell.cabal
+old
 outputs/bibcli/*
 !outputs/bibcli/main.yaml
