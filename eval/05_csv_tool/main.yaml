@@ -1,0 +1,13 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a CSV processing utility. It reads CSV content from a file, parses rows and fields, retrieves a field by column name, filters rows by a column value, and calculates the number of data rows. The first row contains column names. The program should handle empty files, quoted fields containing commas, and rows with missing or extra fields in a defined and consistent way.
+
+acceptance_tests: >-
+  When the program is given a CSV file with a header and data rows, the read operation should return the parsed rows.
+  When the program is given an empty CSV file, the read operation should return an empty result or a documented empty-file result.
+  When the program is given a quoted field containing a comma, the parser should treat the comma as part of that field rather than as a field separator.
+  When the program is given a row and an existing column name, the field lookup operation should return the corresponding field value.
+  When the program is given a row and a column name that does not exist, the field lookup operation should return a missing-field result.
+  When the program is given a column name and a value, the filtering operation should return only rows whose field in that column matches the value.
+  When the program is given a CSV file containing a header and no data rows, the row-count operation should return zero.

@@ -1,0 +1,15 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a small REST-style service for managing notes. Each note has an identifier, title, and body. The service supports creating a note, retrieving a note by identifier, listing all notes, updating an existing note, and deleting a note. Request handlers return structured responses with appropriate success or not-found status information. Input validation should reject notes with an empty title.
+
+acceptance_tests: >-
+  When the service receives a valid create request, it should store the note and return a success response containing the created note.
+  When the service receives a create request with an empty title, it should return a validation error and should not store the note.
+  When the service receives a request to retrieve an existing note identifier, it should return that note with a success status.
+  When the service receives a request to retrieve an unknown note identifier, it should return a not-found response.
+  When the service receives a list request after notes have been created, it should return all stored notes.
+  When the service receives a valid update request for an existing note, it should return the updated note.
+  When the service receives an update request for an unknown note identifier, it should return a not-found response.
+  When the service receives a delete request for an existing note, the note should no longer be retrievable.
+  When the service receives a delete request for an unknown note identifier, it should return a not-found response.

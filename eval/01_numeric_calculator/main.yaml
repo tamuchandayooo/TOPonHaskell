@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a command-line numeric calculation library. It provides operations for addition, subtraction, multiplication, division, calculating the average of a list of numbers, and finding the minimum and maximum values. Division by zero and calculating the average, minimum, or maximum of an empty list should be handled explicitly with an error result. Numeric calculations should support negative numbers and decimal values.
+
+acceptance_tests: >-
+  When the program is given two numbers and the addition operation, it should return their sum.
+  When the program is given two numbers and the subtraction operation, it should return the first number minus the second number.
+  When the program is given two numbers and the multiplication operation, it should return their product.
+  When the program is given a non-zero divisor, the division operation should return the quotient.
+  When the program is given zero as the divisor, the division operation should return an error result.
+  When the program is given a non-empty list of numbers, the average operation should return the arithmetic mean.
+  When the program is given an empty list, the average, minimum, and maximum operations should return an error result.
+  When the program is given a list containing negative and decimal values, the minimum and maximum operations should return the correct values.

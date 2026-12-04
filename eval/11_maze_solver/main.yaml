@@ -1,0 +1,13 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a maze-solving library. A maze is represented as a rectangular grid containing open cells, walls, a start position, and a goal position. The program validates maze structure, determines whether a path exists, and finds a path from the start to the goal using four-directional movement. A valid path must remain inside the grid, avoid walls, and begin and end at the designated positions.
+
+acceptance_tests: >-
+  When the program is given a valid maze with a direct route from start to goal, the solver should return a valid path.
+  When the program is given a maze with no route from start to goal, the solver should report that no path exists.
+  When the program is given a maze containing walls, the returned path should not pass through any wall.
+  When the program is given a maze, consecutive positions in the returned path should be adjacent in one of the four allowed directions.
+  When the program is given a maze with start equal to goal, the solver should return a path containing that position.
+  When the program is given a grid with inconsistent row lengths, maze validation should return an error.
+  When the program is given a start or goal position outside the grid, maze validation should return an error.

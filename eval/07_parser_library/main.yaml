@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a small arithmetic expression parser and evaluator. It supports integer literals, addition, subtraction, multiplication, division, and parentheses. Multiplication and division have higher precedence than addition and subtraction, and parentheses override the normal precedence. The parser should report errors for malformed expressions, unmatched parentheses, and division by zero.
+
+acceptance_tests: >-
+  When the program is given a single integer expression, evaluation should return that integer.
+  When the program is given an expression containing addition and subtraction, evaluation should apply the operations in the correct order.
+  When the program is given an expression containing multiplication and addition, multiplication should be evaluated before addition.
+  When the program is given an expression containing parentheses, the parenthesized expression should be evaluated first.
+  When the program is given an expression containing nested parentheses, evaluation should respect the nesting.
+  When the program is given an expression with unmatched parentheses, parsing should return an error.
+  When the program is given an expression with invalid consecutive operators, parsing should return an error.
+  When the program is given an expression that divides by zero, evaluation should return an error.

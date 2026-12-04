@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a list processing library. It provides functions to sort a list in ascending order, remove duplicate elements while preserving the first occurrence order, find an element, count occurrences of an element, and split a list into chunks of a requested positive size. The functions should handle empty lists, repeated values, and lists containing negative numbers.
+
+acceptance_tests: >-
+  When the program is given an unsorted list of numbers, the sorting operation should return the numbers in ascending order.
+  When the program is given an empty list, the sorting operation should return an empty list.
+  When the program is given a list containing duplicate values, the duplicate-removal operation should retain one occurrence of each value and preserve first-occurrence order.
+  When the program is given a list containing a requested value, the search operation should report that the value is present.
+  When the program is given a list that does not contain a requested value, the search operation should report that the value is absent.
+  When the program is given a list and a value, the occurrence-count operation should return the number of matching elements.
+  When the program is given a list and a positive chunk size, the chunking operation should divide the list into consecutive chunks without losing or reordering elements.
+  When the program is given an empty list, the chunking operation should return an empty list.

@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a JSON processing utility. It parses JSON text into values, serializes JSON values into text, retrieves object properties by key, retrieves array elements by index, and validates whether input text is valid JSON. It should distinguish strings, numbers, booleans, null values, arrays, and objects, and handle missing keys and out-of-range indexes explicitly.
+
+acceptance_tests: >-
+  When the program is given valid JSON text representing an object, the parser should return the corresponding object value.
+  When the program is given malformed JSON text, the parser should return a parse error.
+  When the program is given a JSON object and an existing key, the property lookup operation should return the associated value.
+  When the program is given a JSON object and a missing key, the property lookup operation should return a missing-key result.
+  When the program is given a JSON array and an in-range index, the element lookup operation should return the element at that index.
+  When the program is given a JSON array and an out-of-range index, the element lookup operation should return an index error or missing result.
+  When the program is given a JSON value, serialization followed by parsing should preserve the value.
+  When the program is given valid JSON text, the validation operation should return true; for malformed JSON text, it should return false.

@@ -27,6 +27,7 @@ data Assertion
   | ShouldSatisfy Expression Expression
   | ShouldThrow   Expression
   | ShouldContain Expression Expression
+  | ShouldReturn  Expression Expression
   deriving (Show, Eq)
 
 

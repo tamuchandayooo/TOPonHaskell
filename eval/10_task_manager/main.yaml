@@ -1,0 +1,15 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a task management application. It allows users to create tasks, list tasks, mark tasks as completed, reopen completed tasks, delete tasks, and filter tasks by completion status. Each task has an identifier, title, description, and completion status. Task identifiers must be unique, and operations on unknown identifiers should return an appropriate result.
+
+acceptance_tests: >-
+  When the program is given a valid task, the create operation should add it to the task list.
+  When the program is given a task identifier that already exists, the create operation should reject the duplicate identifier.
+  When the program is asked to list tasks, it should return all stored tasks.
+  When the program is asked to complete an existing task, its completion status should become completed.
+  When the program is asked to reopen a completed task, its completion status should become incomplete.
+  When the program is asked to filter tasks by completed status, it should return only completed tasks.
+  When the program is asked to filter tasks by incomplete status, it should return only incomplete tasks.
+  When the program is asked to delete an existing task, that task should no longer appear in the task list.
+  When the program is asked to update or delete an unknown task identifier, it should return an appropriate not-found result.

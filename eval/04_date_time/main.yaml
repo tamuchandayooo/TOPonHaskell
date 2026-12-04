@@ -1,0 +1,15 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a date and time utility. It provides functions to determine whether a year is a leap year, validate a calendar date, calculate the next calendar date, determine the day of the week for a date, and calculate the number of days between two dates. It should account for month lengths, leap days, and transitions between months and years.
+
+acceptance_tests: >-
+  When the program is given a year divisible by 400, the leap-year check should return true.
+  When the program is given a year divisible by 100 but not by 400, the leap-year check should return false.
+  When the program is given a year divisible by 4 but not by 100, the leap-year check should return true.
+  When the program is given a valid date, the date validation operation should return true.
+  When the program is given an invalid day for a month, the date validation operation should return false.
+  When the program is given the final day of a month, the next-date operation should return the first day of the following month.
+  When the program is given December 31, the next-date operation should return January 1 of the following year.
+  When the program is given February 28 in a leap year, the next-date operation should return February 29.
+  When the program is given two valid dates, the day-difference operation should return the number of calendar days between them.

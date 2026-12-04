@@ -447,6 +447,9 @@ getAssertionActual assertion =
 
         ShouldContain actual _ ->
             Just actual
+        
+        ShouldReturn actual _ ->
+            Just actual
 
 
 -- ========================================
@@ -459,13 +462,15 @@ getTargetInfo
     -> (Maybe T.Text, [Expression])
 
 getTargetInfo expression _ =
-    case expression of
+  case expression of
+    FunctionCall name args ->
+      (Just name, args)
 
-        FunctionCall name args ->
-            (Just name, args)
+    Variable name ->
+      (Just name, [])
 
-        _ ->
-            (Nothing, [])
+    _ ->
+      (Nothing, [])
 
 
 -- ========================================
@@ -646,6 +651,10 @@ collectAssertions env exp =
                         (convertExpression env lhs)
                         (convertExpression env rhs)]
 
+                Just "shouldReturn" ->
+                    [ShouldReturn
+                        (convertExpression env lhs)
+                        (convertExpression env rhs)]
                 _ ->
                     collectAssertions env lhs
                     ++ collectAssertions env rhs
@@ -727,6 +736,15 @@ convertExpressionWithEnv env visited exp =
 
                     _ ->
                         Variable textName
+        
+        -- 被修飾名
+        Var _ qName ->
+            let name = T.pack (prettyPrint qName)
+            in case lookup name env of
+                Just value | name `notElem` visited ->
+                    convertExpressionWithEnv env (name : visited) value
+                _ ->
+                    Variable name
 
         -- 関数適用
         App _ _ _ ->
@@ -792,7 +810,7 @@ renderTestSummary summary =
     , "-- | Assertions : "
     ]
 
-    ++ map renderAssertion (assertions summary)
+    ++ map renderAssertionComment (assertions summary)
 
     ++ [summaryEnd]
 
@@ -831,34 +849,44 @@ renderExpressions =
 -- AssertionをTextに変換
 -- ========================================
 
+renderAssertionComment :: Assertion -> T.Text
+renderAssertionComment assertion =
+  let lines' = T.lines (renderAssertion assertion)
+  in T.intercalate "\n"
+       (map ("-- |   " <>) lines')
+
 renderAssertion :: Assertion -> T.Text
 renderAssertion assertion =
-    "-- |   " <>
-        case assertion of
+    case assertion of
 
-            ShouldBe actual expected ->
-                renderExpression actual
-                <> " `shouldBe` "
-                <> renderExpression expected
+        ShouldBe actual expected ->
+            renderExpression actual
+            <> " `shouldBe` "
+            <> renderExpression expected
 
-            ShouldNotBe actual expected ->
-                renderExpression actual
-                <> " `shouldNotBe` "
-                <> renderExpression expected
+        ShouldNotBe actual expected ->
+            renderExpression actual
+            <> " `shouldNotBe` "
+            <> renderExpression expected
 
-            ShouldSatisfy actual predicate ->
-                renderExpression actual
-                <> " `shouldSatisfy` "
-                <> renderExpression predicate
+        ShouldSatisfy actual predicate ->
+            renderExpression actual
+            <> " `shouldSatisfy` "
+            <> renderExpression predicate
 
-            ShouldThrow actual ->
-                renderExpression actual
-                <> " `shouldThrow` "
+        ShouldThrow actual ->
+            renderExpression actual
+            <> " `shouldThrow` "
 
-            ShouldContain actual expected ->
-                renderExpression actual
-                <> " `shouldContain` "
-                <> renderExpression expected
+        ShouldContain actual expected ->
+            renderExpression actual
+            <> " `shouldContain` "
+            <> renderExpression expected
+            
+        ShouldReturn actual expected ->
+            renderExpression actual
+            <> " `shouldReturn` "
+            <> renderExpression expected
 
 
 -- ========================================

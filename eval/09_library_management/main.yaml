@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a personal library management system. It allows users to add books, search for books by title or author, list all books, borrow an available book, and return a borrowed book. Each book has an identifier, title, author, and availability status. A book that is already borrowed cannot be borrowed again, and only a borrowed book can be returned.
+
+acceptance_tests: >-
+  When the program is given a valid book record, the add operation should store the book.
+  When the program is asked to list books after books have been added, it should return all stored books.
+  When the program is given a title that matches a stored book, the title search should return the matching book.
+  When the program is given an author that matches stored books, the author search should return those books.
+  When the program is asked to borrow an available book, its status should change to borrowed.
+  When the program is asked to borrow a book that is already borrowed, the operation should report that the book is unavailable.
+  When the program is asked to return a borrowed book, its status should change to available.
+  When the program is asked to return a book that is already available or does not exist, the operation should report that the return was not performed.

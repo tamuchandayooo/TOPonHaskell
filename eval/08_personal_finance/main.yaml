@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a personal finance tracker. It allows users to add income and expense transactions, remove transactions, list transactions, calculate the current balance, and calculate totals grouped by category. Each transaction has an identifier, amount, type (income or expense), category, and description. Amounts must be positive, and removing a transaction with an unknown identifier should return an appropriate result.
+
+acceptance_tests: >-
+  When the program is given a valid income transaction, it should store the transaction.
+  When the program is given a valid expense transaction, it should store the transaction.
+  When the program is given a transaction with a non-positive amount, it should reject the transaction.
+  When the program is given income and expense transactions, the balance operation should return total income minus total expenses.
+  When the program is given transactions in multiple categories, the category summary should return the total amount for each category.
+  When the program is given an existing transaction identifier, the remove operation should remove that transaction.
+  When the program is given an unknown transaction identifier, the remove operation should report that no transaction was removed.
+  When the program is asked to list transactions, it should return the stored transactions.

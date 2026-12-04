@@ -1,0 +1,14 @@
+model: "qwen2.5-coder:3b"
+
+description: >-
+  The program is a string processing utility. It provides functions to reverse a string, convert a string to uppercase or lowercase, split a string using a delimiter, join a list of strings using a delimiter, replace occurrences of a substring, and count the number of characters. Operations should handle empty strings and strings containing spaces or punctuation.
+
+acceptance_tests: >-
+  When the program is given a non-empty string and the reverse operation, it should return the characters in reverse order.
+  When the program is given an empty string and the reverse operation, it should return an empty string.
+  When the program is given a string containing lowercase letters, the uppercase operation should return the corresponding uppercase string.
+  When the program is given a string containing uppercase letters, the lowercase operation should return the corresponding lowercase string.
+  When the program is given a string and a delimiter, the split operation should return the parts separated by that delimiter.
+  When the program is given a list of strings and a delimiter, the join operation should combine the strings using that delimiter.
+  When the program is given a source string, a target substring, and a replacement string, the replace operation should replace matching occurrences.
+  When the program is given an empty string, the character count operation should return zero.
