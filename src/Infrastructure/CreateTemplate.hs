@@ -21,7 +21,7 @@ createMain root = do
     if not existMain
         then do
             withCurrentDirectory root $ putInfoLog "There aren't \"main.yaml\" in the directory."
-            copyFile "main.yaml"   $ root </> "main.yaml"
+            copyFile ("Templates" </> "mainTemplate.yaml") (root </> "main.yaml")
             withCurrentDirectory root $ putInfoLog "Created the files. Modify \"main.yaml\" and retry."
             return True
         else return False
@@ -32,7 +32,7 @@ createPrompt root = do
     if not existProm
         then do
             withCurrentDirectory root $ putInfoLog "There aren't \"prompt.yaml\" in the directory."
-            copyFile "prompt.yaml"   $ root </> "prompt.yaml"
+            copyFile ("templates" </> "promptTemplate.yaml") (root </> "prompt.yaml")
             withCurrentDirectory root $ putInfoLog "Created the files. Modify that if needed and retry."
             return True
         else return False

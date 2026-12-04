@@ -2,5 +2,6 @@
 *~
 TOPonHaskell.cabal
 old
+log.log
 outputs/bibcli/*
 !outputs/bibcli/main.yaml
