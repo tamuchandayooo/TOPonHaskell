@@ -33,6 +33,7 @@ dependencies:
 - vector
 - pretty-show
 - containers
+- syb
 
 ghc-options:
 - -Wall

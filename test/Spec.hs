@@ -2,13 +2,15 @@ module Spec where
 
 import Test.Hspec
 
-{-
-spec5 :: Spec
-spec5 = do
+add' x y = x + y
+
+spec :: Spec
+spec = do
     describe "addition" $ do
         it "adds positive numbers" $ do
-            (add 1 2) `shouldBe` 3
+            let x = 1
+                y = 2
+            (add' x y) `shouldBe` 3
 
         it "adds negative numbers" $ do
-            (add (-1) (-2)) `shouldBe` (-3)
--}
+            (add' (-1) (-2)) `shouldBe` (-3)
