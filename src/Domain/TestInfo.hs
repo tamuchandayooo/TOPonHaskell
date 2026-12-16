@@ -1,39 +1,51 @@
+{-# LANGUAGE OverloadedStrings #-}
+
 module Domain.TestInfo where
 
 import Data.Text (Text)
 
-data TestCase = TestCase
-  { testName         :: Text
-  , testGroup        :: [Text]
-  , targetFunction   :: Maybe Text
-  , inputValues      :: [Text]
-  , expectedValue    :: Maybe Text
-  , actualExpression :: Maybe Text
-  , assertionType    :: AssertionType
-  , testCategory     :: TestCategory
-  , sourceLocation   :: SourceLocation
-  } deriving (Show, Eq)
-
+-- アサーションの種類
 data AssertionType
-  = ShouldBe
-  | ShouldNotBe
-  | ShouldSatisfy
-  | ShouldThrow
-  | ShouldContain
-  | ShouldReturn
-  | Other Text
-  deriving (Show, Eq)
+    = ShouldBe
+    | ShouldNotBe
+    | ShouldSatisfy
+    | ShouldThrow
+    | ShouldReturn
+    | ShouldContain
+    | UnknownAssertion
+    deriving (Show, Eq)
 
+
+-- テストの分類
 data TestCategory
-  = Normal
-  | Boundary
-  | ErrorCase
-  | Property
-  | Unknown
-  deriving (Show, Eq)
+    = NormalCase
+    | BoundaryCase
+    | ErrorCase
+    | PredicateCase
+    | CollectionCase
+    | UnknownCase
+    deriving (Show, Eq)
 
+
+-- ソースコード上の位置
 data SourceLocation = SourceLocation
-  { sourceFile :: FilePath
-  , srtLine    :: Int
-  , endLine    :: Int
-  } deriving (Show, Eq)
+    { sourceFile   :: Text
+    , sourceLine   :: Int
+    , sourceColumn :: Int
+    } deriving (Show, Eq)
+
+
+-- 1つのテストケースの要約情報
+data TestCase = TestCase
+    { testGroup        :: [Text]
+    , testName         :: Text
+    , targetFunction   :: Maybe Text
+    , relatedFunctions :: [Text]
+    , inputValues      :: [Text]
+    , actualExpression :: Text
+    , expectedValue    :: Maybe Text
+    , assertionType    :: AssertionType
+    , testCategory     :: TestCategory
+    , testPurpose      :: Text
+    , sourceLocation   :: Maybe SourceLocation
+    } deriving (Show, Eq)
