@@ -45,8 +45,8 @@ instance FromJSON Prompts where
                 <*> o .: "acceptanceTest_prompt_Re"
                 <*> o .: "moduleTest_prompt"
                 <*> o .: "moduleTest_prompt_Re"
-                <*> o .: "main_Module_Implementation_Prompt"
-                <*> o .: "main_Module_Implementation_Prompt_Re"
+                -- <*> o .: "main_Module_Implementation_Prompt"
+                -- <*> o .: "main_Module_Implementation_Prompt_Re"
                 <*> o .: "module_Implementation_Prompt"
                 <*> o .: "module_Implementation_Prompt_Re"
 

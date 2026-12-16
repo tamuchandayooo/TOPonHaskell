@@ -22,8 +22,8 @@ data Prompts = Prompts
     , pAcceptanceTestRe :: Text
     , pModuleTest       :: Text
     , pModuleTestRe     :: Text
-    , pMain             :: Text
-    , pMainRe           :: Text
+    -- , pMain             :: Text
+    -- , pMainRe           :: Text
     , pModule           :: Text
     , pModuleRe         :: Text
     } deriving (Show)
