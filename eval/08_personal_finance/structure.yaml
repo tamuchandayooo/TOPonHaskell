@@ -1,0 +1,50 @@
+type: Project
+name: PersonalFinanceTracker
+description: Personal finance tracker application for managing income and expense transactions
+children:
+  - type: Directory
+    name: app
+    description: Main executable directory
+    children:
+      - type: Module
+        name: Main
+        description: Entry point for the application
+        children: []
+  - type: Directory
+    name: src
+    description: Source directory containing Haskell modules
+    children:
+      - type: Module
+        name: PersonalFinanceTracker
+        description: Main module with business logic
+        children:
+          - type: Type
+            name: Transaction
+            description: Represents a transaction with properties like id, amount, type, category, and description
+          - type: Method
+            name: addTransaction
+            description: Adds a new transaction to the tracker
+            typeSignature: "PersonalFinanceTracker.addTransaction :: Transaction -> PersonalFinanceTracker"
+          - type: Method
+            name: removeTransaction
+            description: Removes a transaction by its identifier
+            typeSignature: "PersonalFinanceTracker.removeTransaction :: String -> PersonalFinanceTracker"
+          - type: Method
+            name: listTransactions
+            description: Lists all transactions in the tracker
+            typeSignature: "PersonalFinanceTracker.listTransactions :: PersonalFinanceTracker -> [Transaction]"
+          - type: Method
+            name: calculateBalance
+            description: Calculates the current balance (income - expenses)
+            typeSignature: "PersonalFinanceTracker.calculateBalance :: PersonalFinanceTracker -> Double"
+          - type: Method
+            name: calculateCategorySummary
+            description: Calculates the total amount for each category
+            typeSignature: "PersonalFinanceTracker.calculateCategorySummary :: PersonalFinanceTracker -> [(String, Double)]"
+          - type: Type
+            name: PersonalFinanceTracker
+            description: Data structure representing the personal finance tracker
+          - type: Method
+            name: newPersonalFinanceTracker
+            description: Creates a new, empty personal finance tracker
+            typeSignature: "newPersonalFinanceTracker :: PersonalFinanceTracker"

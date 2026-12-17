@@ -1,0 +1,62 @@
+type: Project
+name: NumericCalculator
+description: A command-line numeric calculation library with operations for addition, subtraction, multiplication, division, average, minimum, and maximum.
+children:
+  - type: Directory
+    name: app
+    description: Contains the executable entry point for the NumericCalculator.
+    children:
+      - type: Module
+        name: Main
+        description: Handles command-line input and invokes the appropriate numeric operation.
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the core logic of the NumericCalculator.
+    children:
+      - type: Module
+        name: NumericCalculator
+        description: Provides the main functions for numeric calculations.
+        children:
+          - type: Type
+            name: Result
+            description: Represents the outcome of a numeric operation. It includes a value and an error message if the operation failed.
+          - type: Method
+            name: add
+            description: Adds two numbers and returns their sum.
+            typeSignature: "NumericCalculator.Result -> Int -> Int -> Result"
+          - type: Method
+            name: subtract
+            description: Subtracts the second number from the first and returns the result.
+            typeSignature: "NumericCalculator.Result -> Int -> Int -> Result"
+          - type: Method
+            name: multiply
+            description: Multiplies two numbers and returns their product.
+            typeSignature: "NumericCalculator.Result -> Int -> Int -> Result"
+          - type: Method
+            name: divide
+            description: Divides the first number by the second and returns the quotient or an error message if the divisor is zero.
+            typeSignature: "NumericCalculator.Result -> Int -> Int -> Result"
+          - type: Method
+            name: average
+            description: Calculates the average of a list of numbers and returns the result or an error message if the list is empty.
+            typeSignature: "NumericCalculator.Result -> [Int] -> Result"
+          - type: Method
+            name: minimum
+            description: Finds the minimum value in a list of numbers and returns it or an error message if the list is empty.
+            typeSignature: "NumericCalculator.Result -> [Int] -> Result"
+          - type: Method
+            name: maximum
+            description: Finds the maximum value in a list of numbers and returns it or an error message if the list is empty.
+            typeSignature: "NumericCalculator.Result -> [Int] -> Result"
+          - type: Type
+            name: Error
+            description: Represents an error message that can be returned by a numeric operation.
+          - type: Method
+            name: error
+            description: Constructs an error message based on a given error type.
+            typeSignature: "NumericCalculator.Error -> String"
+          - type: Method
+            name: isValidOperation
+            description: Checks if a numeric operation is valid based on the input values.
+            typeSignature: "NumericCalculator.Result -> String -> Bool"

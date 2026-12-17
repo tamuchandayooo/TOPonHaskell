@@ -1,0 +1,43 @@
+type: Project
+name: HaskellListProcessing
+description: A list processing library in Haskell.
+children:
+  - type: Directory
+    name: app
+    description: The executable entry point of the project.
+    children:
+      - type: Module
+        name: Main
+        description: The main module of the program.
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the source code of the library.
+    children:
+      - type: Module
+        name: ListProcessing
+        description: The core module of the library.
+        children:
+          - type: Type
+            name: ListProcessing
+            description: Represents the list processing library.
+          - type: Method
+            name: sortList
+            description: Sorts a list in ascending order.
+            typeSignature: "ListProcessing sortList :: Ord a => [a] -> [a]"
+          - type: Method
+            name: removeDuplicates
+            description: Removes duplicate elements while preserving the first occurrence order.
+            typeSignature: "ListProcessing removeDuplicates :: Eq a => [a] -> [a]"
+          - type: Method
+            name: findElement
+            description: Finds an element in the list.
+            typeSignature: "ListProcessing findElement :: Eq a => a -> [a] -> Bool"
+          - type: Method
+            name: countOccurrences
+            description: Counts the occurrences of an element in the list.
+            typeSignature: "ListProcessing countOccurrences :: Eq a => a -> [a] -> Int"
+          - type: Method
+            name: splitIntoChunks
+            description: Splits a list into chunks of a requested positive size.
+            typeSignature: "ListProcessing splitIntoChunks :: Int -> [a] -> [[a]]"

@@ -1,0 +1,47 @@
+type: Project
+name: TaskManager
+description: A task management application in Haskell.
+children:
+  - type: Directory
+    name: app
+    description: The executable entry point for the task manager.
+    children:
+      - type: Module
+        name: Main
+        description: Provides the main entry point for the task manager.
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the source code of the task manager.
+    children:
+      - type: Module
+        name: TaskManager
+        description: Contains the core business logic of the task manager.
+        children:
+          - type: Type
+            name: Task
+            description: Represents a task with an identifier, title, description, and completion status.
+          - type: Method
+            name: createTask
+            description: Adds a new task to the task list. Returns Nothing if the task identifier already exists.
+            typeSignature: "Maybe () -> Task -> TaskManager -> TaskManager"
+          - type: Method
+            name: listTasks
+            description: Returns all tasks in the task list.
+            typeSignature: "TaskManager -> [Task]"
+          - type: Method
+            name: completeTask
+            description: Marks a task as completed.
+            typeSignature: "TaskManager -> Int -> TaskManager"
+          - type: Method
+            name: reopenTask
+            description: Marks a completed task as incomplete.
+            typeSignature: "TaskManager -> Int -> TaskManager"
+          - type: Method
+            name: deleteTask
+            description: Deletes a task from the task list.
+            typeSignature: "TaskManager -> Int -> TaskManager"
+          - type: Method
+            name: filterTasksByStatus
+            description: Filters tasks by their completion status.
+            typeSignature: "TaskManager -> Bool -> [Task]"

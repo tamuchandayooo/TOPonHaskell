@@ -1,0 +1,66 @@
+type: Project
+name: PersonalLibraryManager
+description: A personal library management system in Haskell
+children:
+  - type: Directory
+    name: app
+    description: The executable entry point of the program
+    children:
+      - type: Module
+        name: Main
+        description: Handles user input and dispatches to the appropriate functions
+        children: []
+  - type: Directory
+    name: src
+    description: The source code of the program
+    children:
+      - type: Module
+        name: LibraryManager
+        description: Manages the library, including adding books, searching, borrowing, and returning books
+        children:
+          - type: Type
+            name: Book
+            description: Represents a book with an identifier, title, author, and availability status
+            importantInvariants: "id :: Int, title :: String, author :: String, available :: Bool"
+          - type: Method
+            name: addBook
+            description: Adds a book to the library
+            observableBehavior: "Adds a book to the library if it doesn't already exist"
+            inputs: "book :: Book"
+            outputs: "Either String Book"
+            typeSignature: "addBook :: Book -> Either String Book"
+          - type: Method
+            name: listBooks
+            description: Lists all books in the library
+            observableBehavior: "Returns all books in the library"
+            inputs: "None"
+            outputs: "[Book]"
+            typeSignature: "listBooks :: [Book]"
+          - type: Method
+            name: searchByTitle
+            description: Searches for books by title
+            observableBehavior: "Returns all books with the specified title"
+            inputs: "title :: String"
+            outputs: "[Book]"
+            typeSignature: "searchByTitle :: String -> [Book]"
+          - type: Method
+            name: searchByAuthor
+            description: Searches for books by author
+            observableBehavior: "Returns all books by the specified author"
+            inputs: "author :: String"
+            outputs: "[Book]"
+            typeSignature: "searchByAuthor :: String -> [Book]"
+          - type: Method
+            name: borrowBook
+            description: BORrows an available book
+            observableBehavior: "Changes the availability status of the book to borrowed"
+            inputs: "bookId :: Int"
+            outputs: "Either String Book"
+            typeSignature: "borrowBook :: Int -> Either String Book"
+          - type: Method
+            name: returnBook
+            description: Returns a borrowed book
+            observableBehavior: "Changes the availability status of the book to available"
+            inputs: "bookId :: Int"
+            outputs: "Either String Book"
+            typeSignature: "returnBook :: Int -> Either String Book"

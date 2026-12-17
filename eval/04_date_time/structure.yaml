@@ -1,0 +1,65 @@
+type: Project
+name: DateTimeUtility
+description: A date and time utility for checking leap years, validating dates, calculating dates, and determining day of the week.
+children:
+  - type: Directory
+    name: app
+    description: The executable entry point for the DateTimeUtility.
+    children:
+      - type: Module
+        name: Main
+        description: Contains the main function to run the DateTimeUtility.
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the source code of the DateTimeUtility.
+    children:
+      - type: Directory
+        name: DateTimeUtility
+        description: Contains the source code of the DateTimeUtility.
+        children:
+          - type: Module
+            name: Core
+            description: Contains the core logic of the DateTimeUtility.
+            children:
+              - type: Type
+                name: Date
+                description: Represents a calendar date with year, month, and day.
+              - type: Type
+                name: Month
+                description: Represents a calendar month.
+              - type: Type
+                name: Weekday
+                description: Represents a day of the week.
+              - type: Method
+                name: isLeapYear
+                description: Determines if a given year is a leap year.
+                typeSignature: "isLeapYear :: Int -> Bool"
+              - type: Method
+                name: isValidDate
+                description: Validates a given calendar date.
+                typeSignature: "isValidDate :: Date -> Bool"
+              - type: Method
+                name: nextDate
+                description: Calculates the next calendar date.
+                typeSignature: "nextDate :: Date -> Date"
+              - type: Method
+                name: dayOfWeek
+                description: Determines the day of the week for a given date.
+                typeSignature: "dayOfWeek :: Date -> Weekday"
+              - type: Method
+                name: dayDifference
+                description: Calculates the number of days between two dates.
+                typeSignature: "dayDifference :: Date -> Date -> Int"
+          - type: Module
+            name: Utils
+            description: Contains utility functions.
+            children:
+              - type: Method
+                name: parseDate
+                description: Parses a string into a Date.
+                typeSignature: "parseDate :: String -> Maybe Date"
+              - type: Method
+                name: formatDate
+                description: Formats a Date into a string.
+                typeSignature: "formatDate :: Date -> String"

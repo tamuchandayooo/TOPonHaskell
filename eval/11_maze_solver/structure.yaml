@@ -1,0 +1,38 @@
+type: Project
+name: MazeSolverLib
+description: A Haskell library for solving mazes
+children:
+  - type: Directory
+    name: app
+    description: Contains the executable entry point
+    children:
+      - type: Module
+        name: Main
+        description: Provides an executable interface to the maze solver
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the source code of the maze solver library
+    children:
+      - type: Module
+        name: MazeSolverLib
+        description: Contains the core logic of the maze solver
+        children:
+          - type: Type
+            name: Maze
+            description: Represents a maze as a grid with start and goal positions
+          - type: Type
+            name: Path
+            description: Represents a sequence of positions in a maze
+          - type: Method
+            name: isValidMaze
+            description: Validates the structure of a maze
+            typeSignature: "Maze -> Either String Maze"
+          - type: Method
+            name: hasPath
+            description: Determines if there is a path from the start to the goal
+            typeSignature: "Maze -> Either String Bool"
+          - type: Method
+            name: findPath
+            description: Finds a path from the start to the goal
+            typeSignature: "Maze -> Either String Path"
