@@ -23,7 +23,6 @@ import Domain.TestInfo
 a :: FilePath -> IO ()
 a = overwriteSourceFile
 
-
 -------------------------------------------------
 -- | AST Parsing
 -------------------------------------------------

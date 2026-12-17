@@ -1,4 +1,4 @@
-module AcceptanceTestSpec (spec) where
+module AcceptanceSpec (spec) where
 
 import NumericCalculator
 import Test.Hspec
