@@ -6,26 +6,43 @@ import Test.Hspec
 spec :: Spec
 spec = do
   describe "writeReportToFile" $ do
-    context "When the file path is valid and the data is not empty" $ do
-      it "should write the CSV report to the file" $ do
-        let header = CsvHeader ["Name", "Age", "Department", "Salary"]
-        let data = [CsvRow ["Alice", "30", "Engineering", "70000.0"], CsvRow ["Bob", "25", "Marketing", "50000.0"]]
-        let filePath = "output.csv"
-        result <- writeReportToFile filePath header data
-        result `shouldReturn` Right True
+    context "Given a valid CSV header and rows" $ do
+      it "should write to file successfully" $ do
+        let header = ["Name", "Department", "Salary"]
+        let rows = [
+          ["Alice", "Engineering", "100000"],
+          ["Bob", "Marketing", "80000"]
+        ]
+        result <- writeReportToFile "test.csv" header rows
+        result `shouldBe` Right True
 
-    context "When the file path is invalid" $ do
-      it "should return an error" $ do
-        let header = CsvHeader ["Name", "Age", "Department", "Salary"]
-        let data = [CsvRow ["Alice", "30", "Engineering", "70000.0"], CsvRow ["Bob", "25", "Marketing", "50000.0"]]
-        let filePath = "invalid_file_path.csv"
-        result <- writeReportToFile filePath header data
-        result `shouldReturn` Left "Error: File path is invalid"
+    context "Given a valid CSV header but invalid rows" $ do
+      it "should not write to file and return error" $ do
+        let header = ["Name", "Department", "Salary"]
+        let rows = [
+          ["Alice", "Engineering", "100000"],
+          ["Bob", "Marketing", "80000"],
+          ["Charlie", "HR", "0"]
+        ]
+        result <- writeReportToFile "test.csv" header rows
+        result `shouldBe` Left "Invalid row: Salary must be greater than zero"
 
-    context "When the data is empty" $ do
-      it "should return an error" $ do
-        let header = CsvHeader ["Name", "Age", "Department", "Salary"]
-        let data = []
-        let filePath = "output.csv"
-        result <- writeReportToFile filePath header data
-        result `shouldReturn` Left "Error: No data to write"
+    context "Given an invalid CSV header" $ do
+      it "should not write to file and return error" $ do
+        let header = ["Name", "Department", "Salary", "Invalid"]
+        let rows = [
+          ["Alice", "Engineering", "100000", "10"]
+        ]
+        result <- writeReportToFile "test.csv" header rows
+        result `shouldBe` Left "Invalid header: Invalid"
+
+    context "Given a file that already exists" $ do
+      it "should overwrite the file and return success" $ do
+        let header = ["Name", "Department", "Salary"]
+        let rows = [
+          ["Alice", "Engineering", "100000"],
+          ["Bob", "Marketing", "80000"]
+        ]
+        writeReportToFile "test.csv" header rows
+        result <- writeReportToFile "test.csv" header rows
+        result `shouldBe` Right True

@@ -7,85 +7,57 @@ import TaskStoreYAML
 
 spec :: Spec
 spec = do
-    describe "TaskStore" $ do
-        context "createTaskStore" $ do
-            it "should create a new task store" $ do
-                result <- createTaskStore
-                case result of
-                    Just taskStore -> (length taskStore) `shouldSatisfy` (== 0)
-                    Nothing -> expectationFailure "Task store creation failed"
+    describe "TaskStore creation" $ do
+        it "should create a new task store" $ do
+            taskStore <- createTaskStore
+            taskStore `shouldNotBe` Nothing
 
-        context "addTask" $ do
-            it "should add a task to the task store" $ do
-                taskStore <- createTaskStore
-                let task = Task 1 "Write a test" False
-                result <- addTask task taskStore
-                case result of
-                    Left _ -> expectationFailure "Failed to add task"
-                    Right (taskStore', task') -> do
-                        (length taskStore') `shouldSatisfy` (== 1)
-                        task' `shouldBe` task
+    describe "Adding tasks" $ do
+        it "should add a new task to the task store" $ do
+            taskStore <- createTaskStore
+            let task = Task 1 "Complete this task" False
+            (newTaskStore, newTask) <- addTask task taskStore
+            newTask `shouldSatisfy` (\t -> t == task && newTaskStore `shouldSatisfy` (\t -> length t == 1))
 
-        context "markTaskComplete" $ do
-            it "should mark a task as complete" $ do
-                taskStore <- createTaskStore
-                let task = Task 1 "Write a test" False
-                result <- addTask task taskStore
-                case result of
-                    Left _ -> expectationFailure "Failed to add task"
-                    Right (_, task') -> do
-                        result <- markTaskComplete 1 taskStore
-                        case result of
-                            Left _ -> expectationFailure "Failed to mark task as complete"
-                            Right taskStore'' -> do
-                                taskStore'' `shouldSatisfy` (`elem` taskStore') (Task 1 "Write a test" True)
+    describe "Marking tasks as complete" $ do
+        it "should mark a task as complete" $ do
+            taskStore <- createTaskStore
+            let task = Task 1 "Complete this task" False
+            (newTaskStore, newTask) <- addTask task taskStore
+            let completedTask = Task 1 "Complete this task" True
+            (newTaskStore', newCompletedTask) <- markTaskComplete 1 newTaskStore
+            newCompletedTask `shouldSatisfy` (\t -> t == completedTask && newTaskStore' `shouldSatisfy` (\t -> length t == 1))
 
-        context "deleteTask" $ do
-            it "should delete a task from the task store" $ do
-                taskStore <- createTaskStore
-                let task = Task 1 "Write a test" False
-                result <- addTask task taskStore
-                case result of
-                    Left _ -> expectationFailure "Failed to add task"
-                    Right (_, task') -> do
-                        result <- deleteTask 1 taskStore
-                        case result of
-                            Left _ -> expectationFailure "Failed to delete task"
-                            Right taskStore'' -> do
-                                taskStore'' `shouldSatisfy` (`notElem` taskStore') (Task 1 "Write a test")
+    describe "Deleting tasks" $ do
+        it "should delete a task from the task store" $ do
+            taskStore <- createTaskStore
+            let task = Task 1 "Complete this task" False
+            (newTaskStore, newTask) <- addTask task taskStore
+            (newTaskStore', _) <- deleteTask 1 newTaskStore
+            newTaskStore' `shouldSatisfy` (\t -> length t == 0)
 
-        context "listIncompleteTasks" $ do
-            it "should list incomplete tasks" $ do
-                taskStore <- createTaskStore
-                let task1 = Task 1 "Write a test" False
-                let task2 = Task 2 "Fix a bug" False
-                result <- addTask task1 taskStore
-                result <- addTask task2 taskStore
-                case result of
-                    Left _ -> expectationFailure "Failed to add tasks"
-                    Right (_, task1') -> do
-                        result <- markTaskComplete 2 taskStore
-                        case result of
-                            Left _ -> expectationFailure "Failed to mark task as complete"
-                            Right taskStore'' -> do
-                                tasks <- listIncompleteTasks taskStore''
-                                tasks `shouldSatisfy` (`elem` tasks) task1'
+    describe "Listing incomplete tasks" $ do
+        it "should list incomplete tasks" $ do
+            taskStore <- createTaskStore
+            let task1 = Task 1 "Incomplete task 1" False
+            let task2 = Task 2 "Incomplete task 2" False
+            (newTaskStore, _) <- addTask task1 taskStore
+            (newTaskStore', _) <- addTask task2 newTaskStore
+            listIncompleteTasks newTaskStore' `shouldSatisfy` (\tasks -> tasks == [task1, task2])
 
-        context "loadTasks" $ do
-            it "should load tasks from tasks.json" $ do
-                taskStore <- loadTasks
-                case taskStore of
-                    Just taskStore' -> do
-                        (length taskStore') `shouldSatisfy` (== 0)
-                    Nothing -> expectationFailure "Failed to load tasks"
+    describe "Loading tasks" $ do
+        it "should load tasks from tasks.json" $ do
+            let task1 = Task 1 "Incomplete task 1" False
+            let task2 = Task 2 "Incomplete task 2" False
+            let taskStore = TaskStore [task1, task2]
+            writeTasksToFile (taskStoreToJson taskStore) "tasks.json"
+            taskStore' <- loadTasks
+            taskStore' `shouldSatisfy` (\t -> t == taskStore)
 
-        context "saveTasks" $ do
-            it "should save tasks to tasks.json" $ do
-                taskStore <- createTaskStore
-                let task = Task 1 "Write a test" False
-                result <- addTask task taskStore
-                case result of
-                    Left _ -> expectationFailure "Failed to add task"
-                    Right (_, task') -> do
-                        saveTasks taskStore
-                        taskStore' `shouldSatisfy` (`elem` taskStore') (Task 1 "Write a test" False)
+    describe "Saving tasks" $ do
+        it "should save tasks to tasks.json" $ do
+            let task1 = Task 1 "Incomplete task 1" False
+            let task2 = Task 2 "Incomplete task 2" False
+            let taskStore = TaskStore [task1, task2]
+            writeTasksToFile (taskStoreToJson taskStore) "tasks.json"
+            readTasksFromFile "tasks.json" `shouldSatisfy` (\tasks -> tasks == [task1, task2])

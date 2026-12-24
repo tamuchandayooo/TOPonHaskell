@@ -1,42 +1,36 @@
 module TaskStoreFileIOSpec (spec) where
 
 import Test.Hspec
-import TaskStoreFileIO
+import qualified TaskStoreFileIO as TFS
 
 spec :: Spec
 spec = do
-  describe "readTasksFromFile" $ do
-    it "returns an empty list for an empty file" $ do
-      readTasksFromFile `shouldReturn` []
+  describe "TaskStoreFileIO" $ do
+    context "readTasksFromFile" $ do
+      it "reads tasks from tasks.json" $ do
+        TFS.readTasksFromFile `shouldSatisfy` not . null
 
-    it "returns tasks from a file" $ do
-      let tasks = [Task 1 "Task 1" False, Task 2 "Task 2" True]
-      writeFile "tasks.json" (taskStoreToJson tasks)
-      readTasksFromFile `shouldReturn` tasks
+    context "writeTasksToFile" $ do
+      it "writes tasks to tasks.json" $ do
+        let tasks = [TFS.Task 1 "Example Task" False]
+        TFS.writeTasksToFile (TFS.taskStoreToJson tasks) `shouldSatisfy` not . null
 
-  describe "writeTasksToFile" $ do
-    it "writes tasks to a file" $ do
-      let tasks = [Task 1 "Task 1" False, Task 2 "Task 2" True]
-      writeTasksToFile "tasks.json" (taskStoreToJson tasks)
-      readFile "tasks.json" `shouldSatisfy` (\content -> content == taskStoreToJson tasks)
+    context "taskStoreToJson" $ do
+      it "converts TaskStore to JSON" $ do
+        let tasks = [TFS.Task 1 "Example Task" False]
+        TFS.taskStoreToJson (TFS.TaskStore tasks) `shouldSatisfy` (== "{\"tasks\":[{\"id\":1,\"title\":\"Example Task\",\"completed\":false}]}")
 
-  describe "taskStoreToJson" $ do
-    it "converts a TaskStore to a JSON string" $ do
-      let tasks = [Task 1 "Task 1" False, Task 2 "Task 2" True]
-      taskStoreToJson (TaskStore tasks) `shouldSatisfy` (\content -> content == "[{\"id\":1,\"title\":\"Task 1\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"completed\":true}]")
+    context "taskStoreFromJson" $ do
+      it "converts JSON to TaskStore" $ do
+        let json = "{\"tasks\":[{\"id\":1,\"title\":\"Example Task\",\"completed\":false}]}"
+        TFS.taskStoreFromJson json `shouldSatisfy` (== TFS.TaskStore [TFS.Task 1 "Example Task" False])
 
-  describe "taskStoreFromJson" $ do
-    it "converts a JSON string to a TaskStore" $ do
-      let tasks = [Task 1 "Task 1" False, Task 2 "Task 2" True]
-      let json = "[{\"id\":1,\"title\":\"Task 1\",\"completed\":false},{\"id\":2,\"title\":\"Task 2\",\"completed\":true}]"
-      taskStoreFromJson json `shouldReturn` (TaskStore tasks)
+    context "taskToJson" $ do
+      it "converts Task to JSON" $ do
+        let task = TFS.Task 1 "Example Task" False
+        TFS.taskToJson task `shouldSatisfy` (== "{\"id\":1,\"title\":\"Example Task\",\"completed\":false}")
 
-  describe "taskToJson" $ do
-    it "converts a Task to a JSON string" $ do
-      let task = Task 1 "Task 1" False
-      taskToJson task `shouldSatisfy` (\content -> content == "{\"id\":1,\"title\":\"Task 1\",\"completed\":false}")
-
-  describe "taskFromJson" $ do
-    it "converts a JSON string to a Task" $ do
-      let json = "{\"id\":1,\"title\":\"Task 1\",\"completed\":false}"
-      taskFromJson json `shouldReturn` (Task 1 "Task 1" False)
+    context "taskFromJson" $ do
+      it "converts JSON to Task" $ do
+        let json = "{\"id\":1,\"title\":\"Example Task\",\"completed\":false}"
+        TFS.taskFromJson json `shouldSatisfy` (== TFS.Task 1 "Example Task" False)

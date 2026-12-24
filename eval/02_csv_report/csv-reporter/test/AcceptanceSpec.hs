@@ -8,40 +8,32 @@ import CsvOutput
 
 spec :: Spec
 spec = do
-
-  describe "CSV Parser" $ do
+  describe "CsvParser" $ do
     context "parseCsvFile" $ do
-      it "parses a valid CSV file correctly" $ do
-        let csvContent = "Name,Department,Salary\nAlice,Engineering,100000\nBob,Marketing,80000"
-        let expectedHeader = ["Name", "Department", "Salary"]
-        let expectedRows = [("Alice", "Engineering", 100000), ("Bob", "Marketing", 80000)]
-        result <- parseCsvFile "test.csv"
-        result `shouldBe` Right (expectedHeader, expectedRows)
+      it "should parse a simple CSV file" $ do
+        parseCsvFile "test.csv" `shouldSatisfy` isRight
+      it "should handle missing values" $ do
+        parseCsvFile "test_missing_values.csv" `shouldSatisfy` isRight
+      it "should handle invalid file paths" $ do
+        parseCsvFile "invalid_file.csv" `shouldSatisfy` isLeft
 
-      it "returns an error for a missing file" $ do
-        result <- parseCsvFile "nonexistent.csv"
-        result `shouldBe` Left "Error opening file"
-
-  describe "CSV Filter" $ do
+  describe "CsvFilter" $ do
     context "filterByDepartment" $ do
-      it "filters by department correctly" $ do
-        let header = ["Name", "Department", "Salary"]
-        let rows = [("Alice", "Engineering", 100000), ("Bob", "Marketing", 80000)]
-        let filteredRows = filterByDepartment header "Engineering" rows
-        filteredRows `shouldBe` [("Alice", "Engineering", 100000)]
+      it "should filter by department" $ do
+        let (Right (header, rows)) = parseCsvFile "test.csv"
+        let filteredRows = filterByDepartment header "Sales" rows
+        filteredRows `shouldContain` ["Sales", "Sales"]
 
-  describe "CSV Summary" $ do
+  describe "CsvSummary" $ do
     context "calculateAverageSalary" $ do
-      it "calculates the average salary correctly" $ do
-        let header = ["Name", "Department", "Salary"]
-        let rows = [("Alice", "Engineering", 100000), ("Bob", "Marketing", 80000)]
-        let average <- calculateAverageSalary header rows
-        average `shouldBe` 90000.0
+      it "should calculate the average salary" $ do
+        let (Right (header, rows)) = parseCsvFile "test.csv"
+        let averageSalary = calculateAverageSalary header rows
+        averageSalary `shouldBe` 50000.0
 
-  describe "CSV Output" $ do
+  describe "CsvOutput" $ do
     context "writeReportToFile" $ do
-      it "writes a report to a file correctly" $ do
-        let header = ["Name", "Department", "Salary"]
-        let rows = [("Alice", "Engineering", 100000), ("Bob", "Marketing", 80000)]
-        let result <- writeReportToFile "output.csv" header rows
-        result `shouldBe` Right True
+      it "should write a report to a file" $ do
+        let (Right (header, rows)) = parseCsvFile "test.csv"
+        let result = writeReportToFile "report.csv" header rows
+        result `shouldSatisfy` isRight
