@@ -1,0 +1,47 @@
+model: "qwen2.5-coder:3b"
+
+description: |
+  Implement a small CSV reporting utility in Haskell.
+  The program reads a CSV file from disk, validates its header and rows, and provides
+  functions to filter records and calculate summary statistics. CSV fields may be
+  quoted and may contain commas. The first row is the header. The utility should
+  distinguish file I/O errors from malformed CSV data. Use Hspec and keep pure
+  parsing/calculation functions separate from IO functions.
+
+acceptance_tests: |
+  When a CSV file has the header "name,department,salary" and contains several valid
+  rows, reading the file should return the header and all records with their fields
+  associated with the correct columns.
+
+  When a quoted CSV field contains a comma, parsing should keep that comma inside the
+  field rather than treating it as a column separator.
+
+  When a quoted CSV field contains an escaped double quote, parsing should return the
+  quote as part of the field value.
+
+  When a data row has fewer fields than the header, validation should report that row
+  as malformed.
+
+  When a data row has more fields than the header, validation should report that row
+  as malformed.
+
+  When records are filtered by a department name, only records whose department
+  matches the requested value should be returned.
+
+  When the salary column contains valid numeric values, calculating the average salary
+  should return the arithmetic mean of those values.
+
+  When the input contains no data rows, the average salary operation should return an
+  explicit empty-result value or a documented error, and must not divide by zero.
+
+  When a requested CSV file does not exist, the IO operation should return or raise a
+  file-not-found error that identifies the failed read operation.
+
+  When a CSV file contains a non-numeric salary, the summary operation should report
+  a conversion error rather than silently treating the value as zero.
+
+  When the report is written to an output file, reading that output file should yield
+  the same report text that the write operation was given.
+
+  When the output directory does not exist, writing a report should fail with an IO
+  error and should not claim that the report was saved.

@@ -1,0 +1,41 @@
+model: "qwen2.5-coder:3b"
+
+description: |
+  Implement a command-line personal BibTeX library in Haskell.
+  Store entries persistently in library.bib in the current working directory.
+  Each entry may span multiple lines. Create the file if it does not exist.
+  Keep the implementation modular and expose functions that can be tested independently.
+  Use Hspec. File-system effects must be performed through IO; tests may use temporary
+  directories or isolated working directories so that tests do not affect one another.
+  Do not assume that a BibTeX entry is a single line.
+
+acceptance_tests: |
+  When the library is initialized and library.bib does not exist, the initialization
+  operation should create an empty library.bib file.
+
+  When library.bib contains multiple BibTeX entries, listing the library should return
+  every complete entry, preserving the contents of multi-line entries.
+
+  When a valid BibTeX entry is added from a separate input file, the complete entry
+  should be appended to library.bib and remain available after the library is reopened.
+
+  When an entry with the same citation key is added twice, the second addition should
+  be rejected and the original entry should remain unchanged.
+
+  When an entry is searched using a word that occurs in its title, the matching entry
+  should be returned. Searching should be case-insensitive.
+
+  When an entry is searched using a word that occurs only in its author field, the
+  matching entry should be returned.
+
+  When an entry is searched using a word that does not occur in the library, the
+  search result should be empty.
+
+  When an input file does not contain a recognizable BibTeX entry, adding it should
+  report an error and should not modify library.bib.
+
+  When the library file contains a malformed or incomplete entry, listing the library
+  should report a parse/read error rather than silently inventing missing fields.
+
+  When the library contains entries with different entry types, listing should preserve
+  all entries and searching should be able to find entries regardless of entry type.

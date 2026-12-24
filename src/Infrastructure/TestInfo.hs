@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE ScopedTypeVariables #-}
+{-# LANGUAGE BlockArguments #-}
 
 module Infrastructure.TestInfo where
 
@@ -150,7 +151,8 @@ getFuncName exp =
     case exp of
         Var _ (UnQual _ (Ident _ name)) ->
             Just name
-
+        Var _ (Qual _ (ModuleName _ moduleName) (Ident _ name)) ->
+            Just $ moduleName ++ "." ++ name
         _ ->
             Nothing
 
@@ -505,6 +507,8 @@ getCategory assertion =
 
 
 -- テストケースを生成
+
+-- アサーション単位でテスト情報を生成
 makeRawTests
     :: Data l
     => [T.Text]
@@ -514,8 +518,14 @@ makeRawTests
     -> [TestCase]
 
 makeRawTests groups name location body =
-    map makeTest (collectAssertions [] body)
+    map makeTest assertions
   where
+    -- テスト本体からアサーションをすべて取得
+    -- 1つのitに複数のアサーションがある場合も個別に取得する
+    assertions =
+        collectAssertions [] body
+
+    -- 1つのアサーションから1つのTestCaseを生成
     makeTest (actual, assertion, expected) =
         let (target, inputs) =
                 getTargetInfo actual
@@ -574,6 +584,17 @@ extractTests groups exp =
 
             -- describe "Group" $ do ...
             (Just "describe", nameExp : body : _) ->
+                case getString nameExp of
+                    Just name ->
+                        extractTests (groups ++ [name]) body
+
+                    Nothing ->
+                        concatMap
+                            (extractTests groups)
+                            (getDoExpressions body)
+            
+            -- context "Group" $ do ...
+            (Just "context", nameExp : body : _) ->
                 case getString nameExp of
                     Just name ->
                         extractTests (groups ++ [name]) body
@@ -776,13 +797,12 @@ renderTestComment column test =
         , ("Input", renderInputs (inputValues test))
         , ("Expected", renderMaybe (expectedValue test))
         , ("Assertion", T.pack (show (assertionType test)))
-        -- , ("Category", T.pack (show (testCategory test)))
         , ("Expression", actualExpression test)
         ]
 
     renderField (label, value) =
         renderCommentField indent label value
-
+        
 
 -- TestCaseをHaskellコメント文字列に変換
 renderTestSummary :: TestCase -> String

@@ -1,0 +1,47 @@
+model: "qwen2.5-coder:3b"
+
+description: |
+  Implement a persistent command-line task store in Haskell.
+  Tasks have an integer identifier, a title, and a completion status. Store the task
+  collection as JSON in tasks.json in the current working directory. The file should
+  be created on first initialization, and changes should persist across program runs.
+  Separate pure task operations from JSON serialization and file IO. Use Hspec.
+  Tests should isolate file-system state, and should cover both successful and failing
+  IO operations.
+
+acceptance_tests: |
+  When the task store is initialized and tasks.json does not exist, an empty task store
+  should be created and persisted as a valid JSON document.
+
+  When a task is added to an empty store, it should receive the first available
+  identifier, have the supplied title, and initially be marked incomplete.
+
+  When multiple tasks are added, each task should receive a distinct identifier.
+
+  When a task is marked complete using an existing identifier, only that task's
+  completion status should change.
+
+  When a task is marked complete using an identifier that does not exist, the
+  operation should return a not-found result and leave the task collection unchanged.
+
+  When a task is deleted using an existing identifier, that task should no longer
+  appear in the task list.
+
+  When a task is deleted using an identifier that does not exist, the operation should
+  return a not-found result and leave the task collection unchanged.
+
+  When tasks are saved and the store is loaded again, identifiers, titles, and
+  completion statuses should be preserved.
+
+  When tasks.json contains invalid JSON, loading the store should return a decoding
+  error rather than silently replacing the file with an empty store.
+
+  When tasks.json cannot be read because the file is missing or inaccessible, the
+  loading operation should report an IO error that distinguishes the failure from a
+  valid empty task store.
+
+  When a task title contains non-ASCII characters and punctuation, saving and loading
+  should preserve the title exactly.
+
+  When the task list is empty, filtering for incomplete tasks should return an empty
+  list, and the operation should not fail.
