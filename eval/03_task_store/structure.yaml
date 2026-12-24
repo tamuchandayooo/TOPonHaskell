@@ -1,0 +1,123 @@
+type: Project
+name: taskStore
+description: Persistent command-line task store in Haskell
+children:
+  - type: Directory
+    name: app
+    description: Executable entry point
+    children:
+      - type: Module
+        name: Main
+        description: Entry point to the application
+        children: []
+  - type: Directory
+    name: src
+    description: Source code
+    children:
+      - type: Module
+        name: TaskStore
+        description: Domain logic for managing tasks
+        children:
+          - type: Type
+            name: Task
+            description: Task with an identifier, title, and completion status
+          - type: Method
+            name: createTaskStore
+            description: Initializes and creates a new task store
+            typeSignature: "(IO (Maybe TaskStore))"
+          - type: Method
+            name: addTask
+            description: Adds a task to the task store
+            typeSignature: "(Task -> TaskStore -> IO (Either String (TaskStore, Task)))"
+          - type: Method
+            name: markTaskComplete
+            description: Marks a task as complete
+            typeSignature: "(Int -> TaskStore -> IO (Either String TaskStore))"
+          - type: Method
+            name: deleteTask
+            description: Deletes a task from the task store
+            typeSignature: "(Int -> TaskStore -> IO (Either String TaskStore))"
+          - type: Method
+            name: listIncompleteTasks
+            description: Lists incomplete tasks
+            typeSignature: "(TaskStore -> IO [Task])"
+          - type: Method
+            name: saveTasks
+            description: Saves tasks to tasks.json
+            typeSignature: "(TaskStore -> IO ())"
+          - type: Method
+            name: loadTasks
+            description: Loads tasks from tasks.json
+            typeSignature: "(IO TaskStore)"
+          - type: Method
+            name: loadTasksFromJson
+            description: Loads tasks from a JSON string
+            typeSignature: "(String -> IO TaskStore)"
+          - type: Method
+            name: saveTasksToJson
+            description: Saves tasks to a JSON string
+            typeSignature: "(TaskStore -> IO String)"
+      - type: Module
+        name: TaskStoreFileIO
+        description: File I/O operations for task store
+        children:
+          - type: Method
+            name: readTasksFromFile
+            description: Reads tasks from tasks.json
+            typeSignature: "(IO String)"
+          - type: Method
+            name: writeTasksToFile
+            description: Writes tasks to tasks.json
+            typeSignature: "(String -> IO ())"
+      - type: Module
+        name: TaskStoreYAML
+        description: YAML serialization for task store
+        children:
+          - type: Method
+            name: taskStoreToJson
+            description: Converts a TaskStore to a JSON string
+            typeSignature: "(TaskStore -> IO String)"
+          - type: Method
+            name: taskStoreFromJson
+            description: Converts a JSON string to a TaskStore
+            typeSignature: "(String -> IO TaskStore)"
+          - type: Method
+            name: taskToJson
+            description: Converts a Task to a JSON string
+            typeSignature: "(Task -> IO String)"
+          - type: Method
+            name: taskFromJson
+            description: Converts a JSON string to a Task
+            typeSignature: "(String -> IO Task)"
+      - type: Module
+        name: TestTaskStore
+        description: Tests for TaskStore
+        children:
+          - type: Method
+            name: testCreateTaskStore
+            description: Tests task store creation
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testAddTask
+            description: Tests task addition
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testMarkTaskComplete
+            description: Tests task completion
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testDeleteTask
+            description: Tests task deletion
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testListIncompleteTasks
+            description: Tests listing incomplete tasks
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testLoadTasks
+            description: Tests loading tasks
+            typeSignature: "(IO ())"
+          - type: Method
+            name: testSaveTasks
+            description: Tests saving tasks
+            typeSignature: "(IO ())"

@@ -1,0 +1,62 @@
+type: Project
+name: csv-reporter
+description: A Haskell project for reading and reporting from CSV files.
+children:
+  - type: Directory
+    name: app
+    description: Entry point of the application.
+    children:
+      - type: Module
+        name: Main
+        description: Contains the main function to run the application.
+        children: []
+  - type: Directory
+    name: src
+    description: Contains the source code of the application.
+    children:
+      - type: Module
+        name: CsvParser
+        description: Contains functions to parse CSV files.
+        children:
+          - type: Type
+            name: CsvHeader
+            description: Represents the header row of the CSV file.
+          - type: Type
+            name: CsvRow
+            description: Represents a row of the CSV file.
+          - type: Method
+            name: parseCsvFile
+            description: Parses a CSV file and returns the header and rows.
+            typeSignature: "parseCsvFile :: FilePath -> IO (Either String (CsvHeader, [CsvRow]))"
+          - type: Method
+            name: validateHeader
+            description: Validates the header row of the CSV file.
+            typeSignature: "validateHeader :: CsvHeader -> Either String Bool"
+          - type: Method
+            name: validateRow
+            description: Validates a single row of the CSV file.
+            typeSignature: "validateRow :: CsvHeader -> CsvRow -> Either String Bool"
+      - type: Module
+        name: CsvFilter
+        description: Contains functions to filter CSV records.
+        children:
+          - type: Method
+            name: filterByDepartment
+            description: Filters CSV records by department name.
+            typeSignature: "filterByDepartment :: CsvHeader -> Department -> [CsvRow] -> [CsvRow]"
+      - type: Module
+        name: CsvSummary
+        description: Contains functions to calculate summary statistics from CSV data.
+        children:
+          - type: Method
+            name: calculateAverageSalary
+            description: Calculates the average salary of employees in the CSV data.
+            typeSignature: "calculateAverageSalary :: CsvHeader -> [CsvRow] -> Either String Double"
+      - type: Module
+        name: CsvOutput
+        description: Contains functions to write CSV reports to files.
+        children:
+          - type: Method
+            name: writeReportToFile
+            description: Writes a CSV report to a specified file.
+            typeSignature: "writeReportToFile :: FilePath -> CsvHeader -> [CsvRow] -> IO (Either String Bool)"
