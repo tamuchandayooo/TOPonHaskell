@@ -13,6 +13,7 @@ import Domain.TestResult
 import Application.LLMGeneration
 import Application.TestGen (testFilepath,acceptanceFilepath)
 import Application.Dependencies
+import Application.Verify
 import Infrastructure.LLM.Ollama
 import Infrastructure.StackRunner
 import Infrastructure.Logger
@@ -23,7 +24,8 @@ genAndTestModules context structureFile projectDir testResult modules = do
     genModuleImpls context structureFile testResult modules
 
     -- Update Libraries
-    
+    let modulen = map moduleName modules
+    verify (putDebugLog (show modulen))
 
     -- Run tests
     runTest   <- runStackTest projectDir

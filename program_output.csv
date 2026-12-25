@@ -1,607 +1,142 @@
 FileID,sourceLine,sourceColumn,testGroup,testName,targetFunction,inputValues,actualExpression,expectedValue,assertionType,testCategory,testPurpose
-"F01","12","7","NumericCalculator / add","should add two positive numbers","add","(Result 0 ""Success"") | 3 | 5","add (Result 0 ""Success"") 3 5","(Result 8 ""Success"")","ShouldBe","UnknownCase","should add two positive numbers"
-"F01","15","7","NumericCalculator / add","should handle negative numbers","add","(Result 0 ""Success"") | (-3) | (-5)","add (Result 0 ""Success"") (-3) (-5)","(Result (-8) ""Success"")","ShouldBe","UnknownCase","should handle negative numbers"
-"F01","18","7","NumericCalculator / add","should handle zero","add","(Result 0 ""Success"") | 0 | 0","add (Result 0 ""Success"") 0 0","(Result 0 ""Success"")","ShouldBe","UnknownCase","should handle zero"
-"F01","22","7","NumericCalculator / subtract","should subtract a positive number from another","subtract","(Result 0 ""Success"") | 7 | 3","subtract (Result 0 ""Success"") 7 3","(Result 4 ""Success"")","ShouldBe","UnknownCase","should subtract a positive number from another"
-"F01","25","7","NumericCalculator / subtract","should handle negative numbers","subtract","(Result 0 ""Success"") | (-3) | (-5)","subtract (Result 0 ""Success"") (-3) (-5)","(Result 2 ""Success"")","ShouldBe","UnknownCase","should handle negative numbers"
-"F01","28","7","NumericCalculator / subtract","should handle zero","subtract","(Result 0 ""Success"") | 0 | 0","subtract (Result 0 ""Success"") 0 0","(Result 0 ""Success"")","ShouldBe","UnknownCase","should handle zero"
-"F01","32","7","NumericCalculator / multiply","should multiply two positive numbers","multiply","(Result 0 ""Success"") | 4 | 5","multiply (Result 0 ""Success"") 4 5","(Result 20 ""Success"")","ShouldBe","UnknownCase","should multiply two positive numbers"
-"F01","35","7","NumericCalculator / multiply","should handle negative numbers","multiply","(Result 0 ""Success"") | (-4) | (-5)","multiply (Result 0 ""Success"") (-4) (-5)","(Result 20 ""Success"")","ShouldBe","UnknownCase","should handle negative numbers"
-"F01","38","7","NumericCalculator / multiply","should handle zero","multiply","(Result 0 ""Success"") | 0 | 0","multiply (Result 0 ""Success"") 0 0","(Result 0 ""Success"")","ShouldBe","UnknownCase","should handle zero"
-"F01","42","7","NumericCalculator / divide","should divide two positive numbers","divide","(Result 0 ""Success"") | 10 | 2","divide (Result 0 ""Success"") 10 2","(Result 5 ""Success"")","ShouldBe","UnknownCase","should divide two positive numbers"
-"F01","45","7","NumericCalculator / divide","should handle zero division","divide","(Result 0 ""Success"") | 0 | 5","divide (Result 0 ""Success"") 0 5","anyException","ShouldThrow","ErrorCase","should handle zero division"
-"F01","49","7","NumericCalculator / average","should calculate the average of a list of numbers","average","(Result 0 ""Success"") | [1, 2, 3]","average (Result 0 ""Success"") [1, 2, 3]","(Result 2 ""Success"")","ShouldBe","UnknownCase","should calculate the average of a list of numbers"
-"F01","52","7","NumericCalculator / average","should handle empty list","average","(Result 0 ""Success"") | []","average (Result 0 ""Success"") []","anyException","ShouldThrow","ErrorCase","should handle empty list"
-"F01","56","7","NumericCalculator / minimum","should find the minimum of a list of numbers","minimum","(Result 0 ""Success"") | [1, 2, 3]","minimum (Result 0 ""Success"") [1, 2, 3]","(Result 1 ""Success"")","ShouldBe","UnknownCase","should find the minimum of a list of numbers"
-"F01","59","7","NumericCalculator / minimum","should handle empty list","minimum","(Result 0 ""Success"") | []","minimum (Result 0 ""Success"") []","anyException","ShouldThrow","ErrorCase","should handle empty list"
-"F01","63","7","NumericCalculator / maximum","should find the maximum of a list of numbers","maximum","(Result 0 ""Success"") | [1, 2, 3]","maximum (Result 0 ""Success"") [1, 2, 3]","(Result 3 ""Success"")","ShouldBe","UnknownCase","should find the maximum of a list of numbers"
-"F01","66","7","NumericCalculator / maximum","should handle empty list","maximum","(Result 0 ""Success"") | []","maximum (Result 0 ""Success"") []","anyException","ShouldThrow","ErrorCase","should handle empty list"
-"F02","10","7","addition / with valid inputs","adds two positive numbers","add","(Success 0) | 1 | 2","add (Success 0) 1 2","Success 3","ShouldBe","UnknownCase","adds two positive numbers"
-"F02","14","7","addition / with valid inputs","adds two negative numbers","add","(Success 0) | (-1) | (-2)","add (Success 0) (-1) (-2)","Success (-3)","ShouldBe","UnknownCase","adds two negative numbers"
-"F02","18","7","addition / with valid inputs","adds a positive and a negative number","add","(Success 0) | 1 | (-2)","add (Success 0) 1 (-2)","Success (-1)","ShouldBe","UnknownCase","adds a positive and a negative number"
-"F02","24","7","subtraction / with valid inputs","subtracts two positive numbers","subtract","(Success 0) | 3 | 1","subtract (Success 0) 3 1","Success 2","ShouldBe","UnknownCase","subtracts two positive numbers"
-"F02","28","7","subtraction / with valid inputs","subtracts a positive from a negative","subtract","(Success 0) | (-1) | 2","subtract (Success 0) (-1) 2","Success (-3)","ShouldBe","UnknownCase","subtracts a positive from a negative"
-"F02","32","7","subtraction / with valid inputs","subtracts a negative from a positive","subtract","(Success 0) | 2 | (-1)","subtract (Success 0) 2 (-1)","Success 3","ShouldBe","UnknownCase","subtracts a negative from a positive"
-"F02","38","7","multiplication / with valid inputs","multiplies two positive numbers","multiply","(Success 0) | 3 | 2","multiply (Success 0) 3 2","Success 6","ShouldBe","UnknownCase","multiplies two positive numbers"
-"F02","42","7","multiplication / with valid inputs","multiplies two negative numbers","multiply","(Success 0) | (-1) | (-2)","multiply (Success 0) (-1) (-2)","Success 2","ShouldBe","UnknownCase","multiplies two negative numbers"
-"F02","46","7","multiplication / with valid inputs","multiplies a positive and a negative number","multiply","(Success 0) | 2 | (-1)","multiply (Success 0) 2 (-1)","Success (-2)","ShouldBe","UnknownCase","multiplies a positive and a negative number"
-"F02","52","7","division / with valid inputs","divides two positive numbers","divide","(Success 0) | 6 | 2","divide (Success 0) 6 2","Success 3","ShouldBe","UnknownCase","divides two positive numbers"
-"F02","56","7","division / with valid inputs","divides a positive by a negative","divide","(Success 0) | 6 | (-2)","divide (Success 0) 6 (-2)","Success (-3)","ShouldBe","UnknownCase","divides a positive by a negative"
-"F02","60","7","division / with valid inputs","divides a negative by a positive","divide","(Success 0) | (-6) | 2","divide (Success 0) (-6) 2","Success (-3)","ShouldBe","UnknownCase","divides a negative by a positive"
-"F02","64","7","division / with valid inputs","divides by zero","divide","(Success 0) | 0 | 1","divide (Success 0) 0 1","(== (Error ""Division by zero""))","ShouldSatisfy","PredicateCase","divides by zero"
-"F02","70","7","average / with valid inputs","calculates the average of a non-empty list","average","(Success 0) | [1, 2, 3]","average (Success 0) [1, 2, 3]","Success 2","ShouldBe","UnknownCase","calculates the average of a non-empty list"
-"F02","74","7","average / with valid inputs","returns an error for an empty list","average","(Success 0) | []","average (Success 0) []","(== (Error ""Empty list""))","ShouldSatisfy","PredicateCase","returns an error for an empty list"
-"F02","80","7","minimum / with valid inputs","finds the minimum of a non-empty list","minimum","(Success 0) | [3, 1, 2]","minimum (Success 0) [3, 1, 2]","Success 1","ShouldBe","UnknownCase","finds the minimum of a non-empty list"
-"F02","84","7","minimum / with valid inputs","returns an error for an empty list","minimum","(Success 0) | []","minimum (Success 0) []","(== (Error ""Empty list""))","ShouldSatisfy","PredicateCase","returns an error for an empty list"
-"F02","90","7","maximum / with valid inputs","finds the maximum of a non-empty list","maximum","(Success 0) | [3, 1, 2]","maximum (Success 0) [3, 1, 2]","Success 3","ShouldBe","UnknownCase","finds the maximum of a non-empty list"
-"F02","94","7","maximum / with valid inputs","returns an error for an empty list","maximum","(Success 0) | []","maximum (Success 0) []","(== (Error ""Empty list""))","ShouldSatisfy","PredicateCase","returns an error for an empty list"
-"F03","11","9","StringProcessingUtil module / reverse function / normal cases","should reverse an empty string","SP.reverse","""""","SP.reverse """"","""""","ShouldBe","UnknownCase","should reverse an empty string"
-"F03","13","9","StringProcessingUtil module / reverse function / normal cases","should reverse a single character string","SP.reverse","""a""","SP.reverse ""a""","""a""","ShouldBe","UnknownCase","should reverse a single character string"
-"F03","15","9","StringProcessingUtil module / reverse function / normal cases","should reverse a multi-character string","SP.reverse","""hello""","SP.reverse ""hello""","""olleh""","ShouldBe","UnknownCase","should reverse a multi-character string"
-"F03","18","9","StringProcessingUtil module / reverse function / boundary cases","should reverse a string with leading and trailing spaces","SP.reverse","""  hello  ""","SP.reverse ""  hello  ""","""  olleh  ""","ShouldBe","UnknownCase","should reverse a string with leading and trailing spaces"
-"F03","22","9","StringProcessingUtil module / toUpperCase function / normal cases","should convert a lowercase string to uppercase","SP.toUpperCase","""hello""","SP.toUpperCase ""hello""","""HELLO""","ShouldBe","UnknownCase","should convert a lowercase string to uppercase"
-"F03","24","9","StringProcessingUtil module / toUpperCase function / normal cases","should convert an empty string to uppercase","SP.toUpperCase","""""","SP.toUpperCase """"","""""","ShouldBe","UnknownCase","should convert an empty string to uppercase"
-"F03","27","9","StringProcessingUtil module / toUpperCase function / boundary cases","should convert a string with mixed case to uppercase","SP.toUpperCase","""HeLLo""","SP.toUpperCase ""HeLLo""","""HELLO""","ShouldBe","UnknownCase","should convert a string with mixed case to uppercase"
-"F03","31","9","StringProcessingUtil module / toLowerCase function / normal cases","should convert an uppercase string to lowercase","SP.toLowerCase","""HELLO""","SP.toLowerCase ""HELLO""","""hello""","ShouldBe","UnknownCase","should convert an uppercase string to lowercase"
-"F03","33","9","StringProcessingUtil module / toLowerCase function / normal cases","should convert an empty string to lowercase","SP.toLowerCase","""""","SP.toLowerCase """"","""""","ShouldBe","UnknownCase","should convert an empty string to lowercase"
-"F03","36","9","StringProcessingUtil module / toLowerCase function / boundary cases","should convert a string with mixed case to lowercase","SP.toLowerCase","""HeLLo""","SP.toLowerCase ""HeLLo""","""hello""","ShouldBe","UnknownCase","should convert a string with mixed case to lowercase"
-"F03","40","9","StringProcessingUtil module / split function / normal cases","should split an empty string by a character","SP.split",""""" | ','","SP.split """" ','","[]","ShouldBe","UnknownCase","should split an empty string by a character"
-"F03","42","9","StringProcessingUtil module / split function / normal cases","should split a string by a character that is not in the string","SP.split","""hello"" | 'x'","SP.split ""hello"" 'x'","[""hello""]","ShouldBe","UnknownCase","should split a string by a character that is not in the string"
-"F03","44","9","StringProcessingUtil module / split function / normal cases","should split a string by a character that is in the string","SP.split","""hello world"" | ' '","SP.split ""hello world"" ' '","[""hello"", ""world""]","ShouldBe","UnknownCase","should split a string by a character that is in the string"
-"F03","47","9","StringProcessingUtil module / split function / boundary cases","should split a string by a space that is at the start","SP.split",""" hello"" | ' '","SP.split "" hello"" ' '","["""", ""hello""]","ShouldBe","UnknownCase","should split a string by a space that is at the start"
-"F03","49","9","StringProcessingUtil module / split function / boundary cases","should split a string by a space that is at the end","SP.split","""hello "" | ' '","SP.split ""hello "" ' '","[""hello"", """"]","ShouldBe","UnknownCase","should split a string by a space that is at the end"
-"F03","53","9","StringProcessingUtil module / join function / normal cases","should join an empty list by a character","SP.join","[] | ','","SP.join [] ','","""""","ShouldBe","UnknownCase","should join an empty list by a character"
-"F03","55","9","StringProcessingUtil module / join function / normal cases","should join a list by a character that is not in the string","SP.join","[""hello""] | 'x'","SP.join [""hello""] 'x'","""hello""","ShouldBe","UnknownCase","should join a list by a character that is not in the string"
-"F03","57","9","StringProcessingUtil module / join function / normal cases","should join a list by a character that is in the string","SP.join","[""hello"", ""world""] | ' '","SP.join [""hello"", ""world""] ' '","""hello world""","ShouldBe","UnknownCase","should join a list by a character that is in the string"
-"F03","60","9","StringProcessingUtil module / join function / boundary cases","should join a list by a space that is at the start","SP.join","["" hello""] | ' '","SP.join ["" hello""] ' '",""" hello""","ShouldBe","UnknownCase","should join a list by a space that is at the start"
-"F03","62","9","StringProcessingUtil module / join function / boundary cases","should join a list by a space that is at the end","SP.join","[""hello "", ""world""] | ' '","SP.join [""hello "", ""world""] ' '","""hello  world""","ShouldBe","UnknownCase","should join a list by a space that is at the end"
-"F03","66","9","StringProcessingUtil module / replace function / normal cases","should replace all occurrences of a substring in a string","SP.replace","""hello world"" | ""world"" | ""everyone""","SP.replace ""hello world"" ""world"" ""everyone""","""hello everyone""","ShouldBe","UnknownCase","should replace all occurrences of a substring in a string"
-"F03","68","9","StringProcessingUtil module / replace function / normal cases","should not replace a substring if it is not in the string","SP.replace","""hello world"" | ""everyone"" | ""world""","SP.replace ""hello world"" ""everyone"" ""world""","""hello world""","ShouldBe","UnknownCase","should not replace a substring if it is not in the string"
-"F03","70","9","StringProcessingUtil module / replace function / normal cases","should replace multiple occurrences of a substring in a string","SP.replace","""hello world world"" | ""world"" | ""everyone""","SP.replace ""hello world world"" ""world"" ""everyone""","""hello everyone everyone""","ShouldBe","UnknownCase","should replace multiple occurrences of a substring in a string"
-"F03","73","9","StringProcessingUtil module / replace function / boundary cases","should replace a substring that is at the start of the string","SP.replace","""world hello"" | ""world"" | ""everyone""","SP.replace ""world hello"" ""world"" ""everyone""","""everyone hello""","ShouldBe","UnknownCase","should replace a substring that is at the start of the string"
-"F03","75","9","StringProcessingUtil module / replace function / boundary cases","should replace a substring that is at the end of the string","SP.replace","""hello world"" | ""world"" | ""everyone""","SP.replace ""hello world"" ""world"" ""everyone""","""hello everyone""","ShouldBe","UnknownCase","should replace a substring that is at the end of the string"
-"F03","79","9","StringProcessingUtil module / countChars function / normal cases","should count the number of characters in an empty string","SP.countChars","""""","SP.countChars """"","0","ShouldBe","UnknownCase","should count the number of characters in an empty string"
-"F03","81","9","StringProcessingUtil module / countChars function / normal cases","should count the number of characters in a single character string","SP.countChars","""a""","SP.countChars ""a""","1","ShouldBe","UnknownCase","should count the number of characters in a single character string"
-"F03","83","9","StringProcessingUtil module / countChars function / normal cases","should count the number of characters in a multi-character string","SP.countChars","""hello""","SP.countChars ""hello""","5","ShouldBe","UnknownCase","should count the number of characters in a multi-character string"
-"F03","86","9","StringProcessingUtil module / countChars function / boundary cases","should count the number of characters in a string with leading and trailing spaces","SP.countChars","""  hello  ""","SP.countChars ""  hello  ""","8","ShouldBe","UnknownCase","should count the number of characters in a string with leading and trailing spaces"
-"F04","10","5","reverse","reverses an empty string","reverse","""""","reverse """"","""""","ShouldBe","UnknownCase","reverses an empty string"
-"F04","11","5","reverse","reverses a single character string","reverse","""a""","reverse ""a""","""a""","ShouldBe","UnknownCase","reverses a single character string"
-"F04","12","5","reverse","reverses a longer string","reverse","""hello""","reverse ""hello""","""olleh""","ShouldBe","UnknownCase","reverses a longer string"
-"F04","15","5","toUpperCase","converts an empty string to uppercase","toUpperCase","""""","toUpperCase """"","""""","ShouldBe","UnknownCase","converts an empty string to uppercase"
-"F04","16","5","toUpperCase","converts a single character string to uppercase","toUpperCase","""a""","toUpperCase ""a""","""A""","ShouldBe","UnknownCase","converts a single character string to uppercase"
-"F04","17","5","toUpperCase","converts a longer string to uppercase","toUpperCase","""hello""","toUpperCase ""hello""","""HELLO""","ShouldBe","UnknownCase","converts a longer string to uppercase"
-"F04","20","5","toLowerCase","converts an empty string to lowercase","toLowerCase","""""","toLowerCase """"","""""","ShouldBe","UnknownCase","converts an empty string to lowercase"
-"F04","21","5","toLowerCase","converts a single character string to lowercase","toLowerCase","""A""","toLowerCase ""A""","""a""","ShouldBe","UnknownCase","converts a single character string to lowercase"
-"F04","22","5","toLowerCase","converts a longer string to lowercase","toLowerCase","""HELLO""","toLowerCase ""HELLO""","""hello""","ShouldBe","UnknownCase","converts a longer string to lowercase"
-"F04","25","5","split","splits an empty string using a delimiter","split",""""" | ','","split """" ','","[]","ShouldBe","UnknownCase","splits an empty string using a delimiter"
-"F04","26","5","split","splits a string using a delimiter","split","""a,b,c"" | ','","split ""a,b,c"" ','","[""a"", ""b"", ""c""]","ShouldBe","UnknownCase","splits a string using a delimiter"
-"F04","27","5","split","splits a string using a delimiter that is not present","split","""hello world"" | 'x'","split ""hello world"" 'x'","[""hello world""]","ShouldBe","UnknownCase","splits a string using a delimiter that is not present"
-"F04","30","5","join","joins an empty list of strings with a delimiter","join","[] | ','","join [] ','","""""","ShouldBe","UnknownCase","joins an empty list of strings with a delimiter"
-"F04","31","5","join","joins a list of strings with a delimiter","join","[""a"", ""b"", ""c""] | ','","join [""a"", ""b"", ""c""] ','","""a,b,c""","ShouldBe","UnknownCase","joins a list of strings with a delimiter"
-"F04","32","5","join","joins a list of strings with a delimiter that is not present","join","[""hello"", ""world""] | 'x'","join [""hello"", ""world""] 'x'","""helloxworld""","ShouldBe","UnknownCase","joins a list of strings with a delimiter that is not present"
-"F04","35","5","replace","replaces an empty substring in a string","replace",""""" | ""a"" | ""b""","replace """" ""a"" ""b""","""""","ShouldBe","UnknownCase","replaces an empty substring in a string"
-"F04","36","5","replace","replaces all occurrences of a substring in a string","replace","""abab"" | ""a"" | ""c""","replace ""abab"" ""a"" ""c""","""cbcbb""","ShouldBe","UnknownCase","replaces all occurrences of a substring in a string"
-"F04","37","5","replace","replaces no occurrences of a substring in a string","replace","""hello world"" | ""x"" | ""y""","replace ""hello world"" ""x"" ""y""","""hello world""","ShouldBe","UnknownCase","replaces no occurrences of a substring in a string"
-"F04","40","5","countChars","counts characters in an empty string","countChars","""""","countChars """"","0","ShouldBe","UnknownCase","counts characters in an empty string"
-"F04","41","5","countChars","counts characters in a single character string","countChars","""a""","countChars ""a""","1","ShouldBe","UnknownCase","counts characters in a single character string"
-"F04","42","5","countChars","counts characters in a longer string","countChars","""hello world""","countChars ""hello world""","11","ShouldBe","UnknownCase","counts characters in a longer string"
-"F05","10","7","sortList / When sorting a list of integers","returns a sorted list of integers in ascending order","sortList","[3, 1, 4, 1, 5, 9]","sortList [3, 1, 4, 1, 5, 9]","[1, 1, 3, 4, 5, 9]","ShouldBe","UnknownCase","returns a sorted list of integers in ascending order"
-"F05","12","7","sortList / When sorting a list of integers","returns an empty list when given an empty list","sortList","[]","sortList []","[]","ShouldBe","UnknownCase","returns an empty list when given an empty list"
-"F05","14","7","sortList / When sorting a list of integers","returns a list with one element when given a single element list","sortList","[7]","sortList [7]","[7]","ShouldBe","UnknownCase","returns a list with one element when given a single element list"
-"F05","19","7","removeDuplicates / When removing duplicates from a list of integers","removes duplicate elements while preserving the first occurrence order","removeDuplicates","[3, 1, 4, 1, 5, 9]","removeDuplicates [3, 1, 4, 1, 5, 9]","[3, 1, 4, 5, 9]","ShouldBe","UnknownCase","removes duplicate elements while preserving the first occurrence order"
-"F05","21","7","removeDuplicates / When removing duplicates from a list of integers","removes all duplicates when given a list with all identical elements","removeDuplicates","[4, 4, 4, 4]","removeDuplicates [4, 4, 4, 4]","[4]","ShouldBe","UnknownCase","removes all duplicates when given a list with all identical elements"
-"F05","23","7","removeDuplicates / When removing duplicates from a list of integers","removes duplicates from a list with negative numbers","removeDuplicates","[-2, 3, -2, 1, -2]","removeDuplicates [-2, 3, -2, 1, -2]","[-2, 3, 1]","ShouldBe","UnknownCase","removes duplicates from a list with negative numbers"
-"F05","28","7","findElement / When finding an element in a list of integers","returns True if the element is found in the list","findElement","5 | [1, 2, 3, 4, 5]","findElement 5 [1, 2, 3, 4, 5]","True","ShouldBe","UnknownCase","returns True if the element is found in the list"
-"F05","30","7","findElement / When finding an element in a list of integers","returns False if the element is not found in the list","findElement","6 | [1, 2, 3, 4, 5]","findElement 6 [1, 2, 3, 4, 5]","False","ShouldBe","UnknownCase","returns False if the element is not found in the list"
-"F05","32","7","findElement / When finding an element in a list of integers","returns True if the element is the first occurrence in the list","findElement","1 | [1, 2, 3, 4, 5]","findElement 1 [1, 2, 3, 4, 5]","True","ShouldBe","UnknownCase","returns True if the element is the first occurrence in the list"
-"F05","37","7","countOccurrences / When counting occurrences of an element in a list of integers","returns the count of an element in the list","countOccurrences","2 | [1, 2, 3, 2, 2, 4]","countOccurrences 2 [1, 2, 3, 2, 2, 4]","3","ShouldBe","UnknownCase","returns the count of an element in the list"
-"F05","39","7","countOccurrences / When counting occurrences of an element in a list of integers","returns 0 if the element is not found in the list","countOccurrences","5 | [1, 2, 3, 4, 5]","countOccurrences 5 [1, 2, 3, 4, 5]","0","ShouldBe","UnknownCase","returns 0 if the element is not found in the list"
-"F05","41","7","countOccurrences / When counting occurrences of an element in a list of integers","returns the count of the first occurrence of an element","countOccurrences","1 | [1, 2, 3, 2, 2, 4]","countOccurrences 1 [1, 2, 3, 2, 2, 4]","1","ShouldBe","UnknownCase","returns the count of the first occurrence of an element"
-"F05","46","7","splitIntoChunks / When splitting a list of integers into chunks of a requested size","splits a list into chunks of the specified size","splitIntoChunks","2 | [1, 2, 3, 4, 5, 6]","splitIntoChunks 2 [1, 2, 3, 4, 5, 6]","[[1, 2], [3, 4], [5, 6]]","ShouldBe","UnknownCase","splits a list into chunks of the specified size"
-"F05","48","7","splitIntoChunks / When splitting a list of integers into chunks of a requested size","returns a single chunk if the list size is less than the chunk size","splitIntoChunks","5 | [1, 2, 3]","splitIntoChunks 5 [1, 2, 3]","[[1, 2, 3]]","ShouldBe","UnknownCase","returns a single chunk if the list size is less than the chunk size"
-"F05","50","7","splitIntoChunks / When splitting a list of integers into chunks of a requested size","returns an empty list if the list is empty","splitIntoChunks","2 | []","splitIntoChunks 2 []","[]","ShouldBe","UnknownCase","returns an empty list if the list is empty"
-"F06","9","5","sortList","sorts a list of integers in ascending order","sortList","[3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]","sortList [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]","[1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]","ShouldBe","UnknownCase","sorts a list of integers in ascending order"
-"F06","11","5","sortList","handles an empty list","sortList","[]","sortList []","[]","ShouldBe","UnknownCase","handles an empty list"
-"F06","13","5","sortList","sorts a list of floats in ascending order","sortList","[3.14, 2.71, 1.41]","sortList [3.14, 2.71, 1.41]","[1.41, 2.71, 3.14]","ShouldBe","UnknownCase","sorts a list of floats in ascending order"
-"F06","17","5","removeDuplicates","removes duplicate elements while preserving the first occurrence order","removeDuplicates","[1, 2, 2, 3, 4, 4, 5]","removeDuplicates [1, 2, 2, 3, 4, 4, 5]","[1, 2, 3, 4, 5]","ShouldBe","UnknownCase","removes duplicate elements while preserving the first occurrence order"
-"F06","19","5","removeDuplicates","handles an empty list","removeDuplicates","[]","removeDuplicates []","[]","ShouldBe","UnknownCase","handles an empty list"
-"F06","21","5","removeDuplicates","removes all duplicates from a list","removeDuplicates","[1, 1, 1, 1]","removeDuplicates [1, 1, 1, 1]","[1]","ShouldBe","UnknownCase","removes all duplicates from a list"
-"F06","25","5","findElement","finds an element in the list","findElement","3 | [1, 2, 3, 4, 5]","findElement 3 [1, 2, 3, 4, 5]","True","ShouldBe","UnknownCase","finds an element in the list"
-"F06","27","5","findElement","returns False if the element is not in the list","findElement","6 | [1, 2, 3, 4, 5]","findElement 6 [1, 2, 3, 4, 5]","False","ShouldBe","UnknownCase","returns False if the element is not in the list"
-"F06","29","5","findElement","handles an empty list","findElement","3 | []","findElement 3 []","False","ShouldBe","UnknownCase","handles an empty list"
-"F06","33","5","countOccurrences","counts occurrences of an element in the list","countOccurrences","3 | [1, 2, 3, 4, 3, 5]","countOccurrences 3 [1, 2, 3, 4, 3, 5]","2","ShouldBe","UnknownCase","counts occurrences of an element in the list"
-"F06","35","5","countOccurrences","returns 0 if the element is not in the list","countOccurrences","6 | [1, 2, 3, 4, 5]","countOccurrences 6 [1, 2, 3, 4, 5]","0","ShouldBe","UnknownCase","returns 0 if the element is not in the list"
-"F06","37","5","countOccurrences","handles an empty list","countOccurrences","3 | []","countOccurrences 3 []","0","ShouldBe","UnknownCase","handles an empty list"
-"F06","41","5","splitIntoChunks","splits a list into chunks of a requested positive size","splitIntoChunks","3 | [1, 2, 3, 4, 5, 6, 7]","splitIntoChunks 3 [1, 2, 3, 4, 5, 6, 7]","[[1, 2, 3], [4, 5, 6], [7]]","ShouldBe","UnknownCase","splits a list into chunks of a requested positive size"
-"F06","43","5","splitIntoChunks","handles an empty list","splitIntoChunks","3 | []","splitIntoChunks 3 []","[]","ShouldBe","UnknownCase","handles an empty list"
-"F06","45","5","splitIntoChunks","splits a list into chunks of a size greater than the list length","splitIntoChunks","5 | [1, 2, 3, 4, 5]","splitIntoChunks 5 [1, 2, 3, 4, 5]","[[1, 2, 3, 4, 5]]","ShouldBe","UnknownCase","splits a list into chunks of a size greater than the list length"
-"F06","47","5","splitIntoChunks","splits a list into chunks of size 1","splitIntoChunks","1 | [1, 2, 3, 4, 5]","splitIntoChunks 1 [1, 2, 3, 4, 5]","[[1], [2], [3], [4], [5]]","ShouldBe","UnknownCase","splits a list into chunks of size 1"
-"F07","10","5","isLeapYear","returns False for non-leap years","isLeapYear","2020","isLeapYear 2020","False","ShouldBe","UnknownCase","returns False for non-leap years"
-"F07","12","5","isLeapYear","returns True for leap years","isLeapYear","2024","isLeapYear 2024","True","ShouldBe","UnknownCase","returns True for leap years"
-"F07","16","5","isValidDate","returns True for valid dates","isValidDate","(Date 2020 MonthFeb 29)","isValidDate (Date 2020 MonthFeb 29)","True","ShouldBe","UnknownCase","returns True for valid dates"
-"F07","18","5","isValidDate","returns False for invalid dates","isValidDate","(Date 2020 MonthFeb 30)","isValidDate (Date 2020 MonthFeb 30)","False","ShouldBe","UnknownCase","returns False for invalid dates"
-"F07","22","5","nextDate","returns the next date for valid dates","nextDate","(Date 2020 MonthFeb 29)","nextDate (Date 2020 MonthFeb 29)","(Date 2020 MonthMar 1)","ShouldBe","UnknownCase","returns the next date for valid dates"
-"F07","24","5","nextDate","returns the same date for invalid dates","nextDate","(Date 2020 MonthFeb 30)","nextDate (Date 2020 MonthFeb 30)","(Date 2020 MonthFeb 30)","ShouldBe","UnknownCase","returns the same date for invalid dates"
-"F07","28","5","dayOfWeek","returns the correct day of the week","dayOfWeek","(Date 2020 MonthFeb 29)","dayOfWeek (Date 2020 MonthFeb 29)","\ d -> d == Sat || d == Sun","ShouldSatisfy","PredicateCase","returns the correct day of the week"
-"F07","30","5","dayOfWeek","handles dates at the end of the month","dayOfWeek","(Date 2020 MonthFeb 28)","dayOfWeek (Date 2020 MonthFeb 28)","\ d -> d == Sun || d == Mon","ShouldSatisfy","PredicateCase","handles dates at the end of the month"
-"F07","34","5","dayDifference","calculates the correct difference between valid dates","dayDifference","(Date 2020 MonthFeb 29) | (Date 2020 MonthMar 1)","dayDifference (Date 2020 MonthFeb 29) (Date 2020 MonthMar 1)","1","ShouldBe","UnknownCase","calculates the correct difference between valid dates"
-"F07","36","5","dayDifference","handles dates at the end of the month","dayDifference","(Date 2020 MonthFeb 28) | (Date 2020 MonthMar 1)","dayDifference (Date 2020 MonthFeb 28) (Date 2020 MonthMar 1)","1","ShouldBe","UnknownCase","handles dates at the end of the month"
-"F07","40","5","parseDate","parses valid date strings","parseDate","""2020-02-29""","parseDate ""2020-02-29""","Just (Date 2020 MonthFeb 29)","ShouldBe","UnknownCase","parses valid date strings"
-"F07","42","5","parseDate","returns Nothing for invalid date strings","parseDate","""2020-02-30""","parseDate ""2020-02-30""","Nothing","ShouldBe","UnknownCase","returns Nothing for invalid date strings"
-"F07","46","5","formatDate","formats dates correctly","formatDate","(Date 2020 MonthFeb 29)","formatDate (Date 2020 MonthFeb 29)","""2020-02-29""","ShouldBe","UnknownCase","formats dates correctly"
-"F08","10","5","isLeapYear","should return False for non-leap years","isLeapYear","2021","isLeapYear 2021","False","ShouldBe","UnknownCase","should return False for non-leap years"
-"F08","12","5","isLeapYear","should return True for leap years","isLeapYear","2020","isLeapYear 2020","True","ShouldBe","UnknownCase","should return True for leap years"
-"F08","12","5","isLeapYear","should return True for leap years","isLeapYear","2000","isLeapYear 2000","True","ShouldBe","UnknownCase","should return True for leap years"
-"F08","17","5","isValidDate","should return True for valid dates","isValidDate","(Date 2021 12 31)","isValidDate (Date 2021 12 31)","True","ShouldBe","UnknownCase","should return True for valid dates"
-"F08","17","5","isValidDate","should return True for valid dates","isValidDate","(Date 2021 1 1)","isValidDate (Date 2021 1 1)","True","ShouldBe","UnknownCase","should return True for valid dates"
-"F08","20","5","isValidDate","should return False for invalid dates","isValidDate","(Date 2021 2 29)","isValidDate (Date 2021 2 29)","False","ShouldBe","UnknownCase","should return False for invalid dates"
-"F08","20","5","isValidDate","should return False for invalid dates","isValidDate","(Date 2021 13 1)","isValidDate (Date 2021 13 1)","False","ShouldBe","UnknownCase","should return False for invalid dates"
-"F08","20","5","isValidDate","should return False for invalid dates","isValidDate","(Date 2021 0 1)","isValidDate (Date 2021 0 1)","False","ShouldBe","UnknownCase","should return False for invalid dates"
-"F08","26","5","nextDate","should return the next day for a valid date","nextDate","(Date 2021 12 31)","nextDate (Date 2021 12 31)","Date 2022 1 1","ShouldBe","UnknownCase","should return the next day for a valid date"
-"F08","28","5","nextDate","should wrap around to the next month if the day is the last day","nextDate","(Date 2021 12 30)","nextDate (Date 2021 12 30)","Date 2022 1 1","ShouldBe","UnknownCase","should wrap around to the next month if the day is the last day"
-"F08","32","5","dayOfWeek","should return the correct day of the week for a given date","dayOfWeek","(Date 2021 12 31)","dayOfWeek (Date 2021 12 31)","Saturday","ShouldBe","UnknownCase","should return the correct day of the week for a given date"
-"F08","32","5","dayOfWeek","should return the correct day of the week for a given date","dayOfWeek","(Date 2021 1 1)","dayOfWeek (Date 2021 1 1)","Monday","ShouldBe","UnknownCase","should return the correct day of the week for a given date"
-"F08","37","5","dayDifference","should return the number of days between two dates","dayDifference","(Date 2021 12 31) | (Date 2022 1 1)","dayDifference (Date 2021 12 31) (Date 2022 1 1)","1","ShouldBe","UnknownCase","should return the number of days between two dates"
-"F08","37","5","dayDifference","should return the number of days between two dates","dayDifference","(Date 2021 1 1) | (Date 2021 12 31)","dayDifference (Date 2021 1 1) (Date 2021 12 31)","364","ShouldBe","UnknownCase","should return the number of days between two dates"
-"F09","12","7","parseDate / Valid date","parses '2023-10-05' successfully","parseDate","""2023-10-05""","parseDate ""2023-10-05""","Just (Day 5 10 2023)","ShouldBe","UnknownCase","parses '2023-10-05' successfully"
-"F09","15","7","parseDate / Valid date","parses '2023-02-29' successfully (leap year)","parseDate","""2023-02-29""","parseDate ""2023-02-29""","Just (Day 29 2 2023)","ShouldBe","UnknownCase","parses '2023-02-29' successfully (leap year)"
-"F09","19","7","parseDate / Invalid date","returns Nothing for invalid date '2023-13-01'","parseDate","""2023-13-01""","parseDate ""2023-13-01""","Nothing","ShouldBe","UnknownCase","returns Nothing for invalid date '2023-13-01'"
-"F09","22","7","parseDate / Invalid date","returns Nothing for invalid date '2023-04-31'","parseDate","""2023-04-31""","parseDate ""2023-04-31""","Nothing","ShouldBe","UnknownCase","returns Nothing for invalid date '2023-04-31'"
-"F09","26","7","parseDate / Boundary cases","parses '0001-01-01' successfully","parseDate","""0001-01-01""","parseDate ""0001-01-01""","Just (Day 1 1 1)","ShouldBe","UnknownCase","parses '0001-01-01' successfully"
-"F09","29","7","parseDate / Boundary cases","parses '9999-12-31' successfully","parseDate","""9999-12-31""","parseDate ""9999-12-31""","Just (Day 31 12 9999)","ShouldBe","UnknownCase","parses '9999-12-31' successfully"
-"F09","34","7","formatDate / Date formatting","formats '2023-10-05' as '2023-10-05'","formatDate","(Day 5 10 2023)","formatDate (Day 5 10 2023)","""2023-10-05""","ShouldBe","UnknownCase","formats '2023-10-05' as '2023-10-05'"
-"F09","37","7","formatDate / Date formatting","formats '2023-02-29' as '2023-02-29' (leap year)","formatDate","(Day 29 2 2023)","formatDate (Day 29 2 2023)","""2023-02-29""","ShouldBe","UnknownCase","formats '2023-02-29' as '2023-02-29' (leap year)"
-"F09","41","7","formatDate / Edge cases","formats '0001-01-01' as '0001-01-01'","formatDate","(Day 1 1 1)","formatDate (Day 1 1 1)","""0001-01-01""","ShouldBe","UnknownCase","formats '0001-01-01' as '0001-01-01'"
-"F09","44","7","formatDate / Edge cases","formats '9999-12-31' as '9999-12-31'","formatDate","(Day 31 12 9999)","formatDate (Day 31 12 9999)","""9999-12-31""","ShouldBe","UnknownCase","formats '9999-12-31' as '9999-12-31'"
-"F10","13","7","CSVReader / readCSVFile","should parse a valid CSV file","readCSVFile","""test.csv""","readCSVFile ""test.csv""","\ x -> not (null x)","ShouldSatisfy","PredicateCase","should parse a valid CSV file"
-"F10","18","7","CSVReader / readCSVFile","should handle quoted fields","head","head (readCSVFile ""test_quoted.csv"")","head (head (readCSVFile ""test_quoted.csv""))","""\""""","ShouldContain","CollectionCase","should handle quoted fields"
-"F10","27","7","CSVUtils / splitFields","should split a CSV row into fields","splitFields","""field1, \""field2\"", \""field 3\"", field4""","splitFields ""field1, \""field2\"", \""field 3\"", field4""","[""field1"", ""field2"", ""field 3"", ""field4""]","ShouldBe","UnknownCase","should split a CSV row into fields"
-"F10","33","7","CSVUtils / trimField","should trim whitespace from a field","trimField","""  field  ""","trimField ""  field  ""","""field""","ShouldBe","UnknownCase","should trim whitespace from a field"
-"F10","40","7","CSVWriter / writeCSVFile","should write CSV data to a file","doesFileExist","""output.csv""","doesFileExist ""output.csv""","True","ShouldReturn","UnknownCase","should write CSV data to a file"
-"F10","48","7","CSVProcessor / processCSVFile","should process a CSV file and return the number of processed rows","count","","count","10","ShouldBe","UnknownCase","should process a CSV file and return the number of processed rows"
-"F10","48","7","CSVProcessor / processCSVFile","should process a CSV file and return the number of processed rows","error","","error","Nothing","ShouldNotBe","UnknownCase","should process a CSV file and return the number of processed rows"
-"F10","57","7","CSVProcessor / processCSVFile","should return an error if the input file cannot be read","count","","count","0","ShouldBe","UnknownCase","should return an error if the input file cannot be read"
-"F10","57","7","CSVProcessor / processCSVFile","should return an error if the input file cannot be read","error","","error","\ e -> ""Error reading file"" `isInfixOf` e","ShouldSatisfy","PredicateCase","should return an error if the input file cannot be read"
-"F11","10","7","CSVReader Module / readCSVFile","should read a CSV file and parse it into CSVData","readCSVFile","""path/to/csv/file.csv""","readCSVFile ""path/to/csv/file.csv""","isRight","ShouldSatisfy","PredicateCase","should read a CSV file and parse it into CSVData"
-"F11","12","7","CSVReader Module / readCSVFile","should handle quoted fields correctly","readCSVFile","""path/to/csv/file.csv""","readCSVFile ""path/to/csv/file.csv""","(unwrap . either id id)","ShouldSatisfy","PredicateCase","should handle quoted fields correctly"
-"F11","14","7","CSVReader Module / readCSVFile","should return an error if the file does not exist","readCSVFile","""nonexistent-file.csv""","readCSVFile ""nonexistent-file.csv""","(unwrap .
-   either ((==) ""File not found"") ((==) ""Error reading file""))","ShouldSatisfy","PredicateCase","should return an error if the file does not exist"
-"F11","17","7","CSVReader Module / parseRow","should parse a single row into a record","parseRow","""field1,field2,field3"" | ""value1,value2,value3""","parseRow ""field1,field2,field3"" ""value1,value2,value3""","isRight","ShouldSatisfy","PredicateCase","should parse a single row into a record"
-"F11","19","7","CSVReader Module / parseRow","should handle quoted fields","parseRow","""\""field1\"",field2,\""field3\"""" | ""\""value1\"",\""value2\"",\""value3\""""","parseRow ""\""field1\"",field2,\""field3\""""
-  ""\""value1\"",\""value2\"",\""value3\""""","isRight","ShouldSatisfy","PredicateCase","should handle quoted fields"
-"F11","22","7","CSVReader Module / parseRowWithError","should parse a single row and return an Either, with an error if parsing fails","parseRowWithError","""field1,field2,field3"" | ""value1,value2,value3""","parseRowWithError ""field1,field2,field3"" ""value1,value2,value3""","(unwrap .
-   either ((==) ""Error parsing row"") ((==) ""value1,value2,value3""))","ShouldSatisfy","PredicateCase","should parse a single row and return an Either, with an error if parsing fails"
-"F11","27","7","CSVUtils Module / splitFields","should split a string into fields, handling quoted fields","splitFields","""field1,field2,\""field3,field4\"",field5""","splitFields ""field1,field2,\""field3,field4\"",field5""","((==) [""field1"", ""field2"", ""field3,field4"", ""field5""])","ShouldSatisfy","PredicateCase","should split a string into fields, handling quoted fields"
-"F11","29","7","CSVUtils Module / splitFields","should handle empty fields","splitFields",""",field2,,field3,""","splitFields "",field2,,field3,""","((==) ["""", ""field2"", """", ""field3"", """"])","ShouldSatisfy","PredicateCase","should handle empty fields"
-"F11","32","7","CSVUtils Module / trimField","should trim whitespace from a field","trimField","""   field   ""","trimField ""   field   ""","((==) ""field"")","ShouldSatisfy","PredicateCase","should trim whitespace from a field"
-"F11","37","7","CSVWriter Module / writeCSVFile","should write CSV data to a file","writeCSVFile","""path/to/output/file.csv"" | (CSVData [])","writeCSVFile ""path/to/output/file.csv"" (CSVData [])","()","ShouldReturn","UnknownCase","should write CSV data to a file"
-"F11","42","7","CSVProcessor Module / processCSVFile","should process a CSV file, including reading, filtering, and writing","processCSVFile","""path/to/csv/file.csv"" | Nothing | ""output"" | (CSVData [])","processCSVFile ""path/to/csv/file.csv"" Nothing ""output"" (CSVData [])","(0, Nothing)","ShouldReturn","UnknownCase","should process a CSV file, including reading, filtering, and writing"
-"F11","44","7","CSVProcessor Module / processCSVFile","should handle filtering with a pattern","processCSVFile","""path/to/csv/file.csv"" | (Just ""pattern"") | ""output"" | (CSVData [])","processCSVFile ""path/to/csv/file.csv"" (Just ""pattern"") ""output""
-  (CSVData [])","(0, Nothing)","ShouldReturn","UnknownCase","should handle filtering with a pattern"
-"F12","10","7","CSVReader Module / readCSVFile","reads a CSV file and parses it into CSVData","CR.readCSVFile","""test.csv""","CR.readCSVFile ""test.csv""","CSVData [] []","ShouldBe","UnknownCase","reads a CSV file and parses it into CSVData"
-"F12","17","7","CSVReader Module / parseRow","parses a single row into a record","CR.parseRow","""Name,Age,Email"" | ""Name,Age,Email""","CR.parseRow ""Name,Age,Email"" ""Name,Age,Email""","CSVRow ""Name"" ""Age"" ""Email""","ShouldBe","UnknownCase","parses a single row into a record"
-"F12","24","7","CSVReader Module / parseRowWithError","parses a single row and returns an Either, with an error if parsing fails","CR.parseRowWithError","""Name,Age,Email"" | ""Name,Age,Email""","CR.parseRowWithError ""Name,Age,Email"" ""Name,Age,Email""","Right (CSVRow ""Name"" ""Age"" ""Email"")","ShouldBe","UnknownCase","parses a single row and returns an Either, with an error if parsing fails"
-"F12","31","7","CSVReader Module / splitFields","splits a string into fields, handling quoted fields","CR.splitFields","""\""Name, Age\"";Email""","CR.splitFields ""\""Name, Age\"";Email""","[""Name, Age"", ""Email""]","ShouldBe","UnknownCase","splits a string into fields, handling quoted fields"
-"F12","37","7","CSVReader Module / trimField","trims whitespace from a field","CR.trimField","""  Name  ""","CR.trimField ""  Name  ""","""Name""","ShouldBe","UnknownCase","trims whitespace from a field"
-"F13","10","5","splitFields","handles simple CSV strings","splitFields","""field1,field2,field3""","splitFields ""field1,field2,field3""","[""field1"", ""field2"", ""field3""]","ShouldBe","UnknownCase","handles simple CSV strings"
-"F13","12","5","splitFields","handles quoted fields","splitFields","""\""field1\"",field2,\""field3\""""","splitFields ""\""field1\"",field2,\""field3\""""","[""field1"", ""field2"", ""field3""]","ShouldBe","UnknownCase","handles quoted fields"
-"F13","14","5","splitFields","handles multiple consecutive commas","splitFields","""field1,,field2""","splitFields ""field1,,field2""","[""field1"", """", ""field2""]","ShouldBe","UnknownCase","handles multiple consecutive commas"
-"F13","16","5","splitFields","handles empty strings","splitFields",""",field1,,field2,""","splitFields "",field1,,field2,""","["""", ""field1"", """", ""field2"", """"]","ShouldBe","UnknownCase","handles empty strings"
-"F13","18","5","splitFields","handles single quotes","splitFields","""'field1','field2','field3'""","splitFields ""'field1','field2','field3'""","[""field1"", ""field2"", ""field3""]","ShouldBe","UnknownCase","handles single quotes"
-"F13","20","5","splitFields","handles empty quoted strings","splitFields","""\""\"",field1,,field2,\""\""""","splitFields ""\""\"",field1,,field2,\""\""""","["""", ""field1"", """", ""field2"", """"]","ShouldBe","UnknownCase","handles empty quoted strings"
-"F13","24","5","trimField","removes leading whitespace","trimField","""   field1""","trimField ""   field1""","""field1""","ShouldBe","UnknownCase","removes leading whitespace"
-"F13","26","5","trimField","removes trailing whitespace","trimField","""field1   ""","trimField ""field1   ""","""field1""","ShouldBe","UnknownCase","removes trailing whitespace"
-"F13","28","5","trimField","removes both leading and trailing whitespace","trimField","""   field1   ""","trimField ""   field1   ""","""field1""","ShouldBe","UnknownCase","removes both leading and trailing whitespace"
-"F13","30","5","trimField","removes multiple spaces","trimField","""  field1    ""","trimField ""  field1    ""","""field1""","ShouldBe","UnknownCase","removes multiple spaces"
-"F13","32","5","trimField","does not remove spaces within the field","trimField","""field 1""","trimField ""field 1""","""field 1""","ShouldBe","UnknownCase","does not remove spaces within the field"
-"F13","34","5","trimField","removes leading and trailing newlines","trimField","""\nfield1\n""","trimField ""\nfield1\n""","""field1""","ShouldBe","UnknownCase","removes leading and trailing newlines"
-"F13","36","5","trimField","removes multiple newlines","trimField","""\n\nfield1\n\n""","trimField ""\n\nfield1\n\n""","""field1""","ShouldBe","UnknownCase","removes multiple newlines"
-"F13","38","5","trimField","removes both leading and trailing newlines","trimField","""\n\nfield1\n\n\n""","trimField ""\n\nfield1\n\n\n""","""field1""","ShouldBe","UnknownCase","removes both leading and trailing newlines"
-"F14","12","7","CSVWriter / writeCSVFile","writes simple CSV data to a file","writeCSVFile","""output.csv"" | CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")]","writeCSVFile ""output.csv""
-  (CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")])","()","ShouldBe","UnknownCase","writes simple CSV data to a file"
-"F14","12","7","CSVWriter / writeCSVFile","writes simple CSV data to a file","readFile","""output.csv""","readFile ""output.csv""","""Name,Age\nAlice,30\nBob,25\n""","ShouldContain","CollectionCase","writes simple CSV data to a file"
-"F14","19","7","CSVWriter / writeCSVFile","handles quoted fields","writeCSVFile","""output.csv"" | CSVData [""Name"", ""Email""]
-  [(""John Doe"", ""\""john.doe@example.com\""""),
-   (""Jane \""Smith\"""", ""\""jane.smith@example.com\"""")]","writeCSVFile ""output.csv""
-  (CSVData [""Name"", ""Email""]
-     [(""John Doe"", ""\""john.doe@example.com\""""),
-      (""Jane \""Smith\"""", ""\""jane.smith@example.com\"""")])","()","ShouldBe","UnknownCase","handles quoted fields"
-"F14","19","7","CSVWriter / writeCSVFile","handles quoted fields","readFile","""output.csv""","readFile ""output.csv""","""Name,Email\nJohn Doe,\""john.doe@example.com\""\nJane \""Smith\"",\""jane.smith@example.com\""\n""","ShouldContain","CollectionCase","handles quoted fields"
-"F14","26","7","CSVWriter / writeCSVFile","handles empty fields","writeCSVFile","""output.csv"" | CSVData [""Name"", ""Age""] [(""Alice"", """"), (""Bob"", ""25"")]","writeCSVFile ""output.csv""
-  (CSVData [""Name"", ""Age""] [(""Alice"", """"), (""Bob"", ""25"")])","()","ShouldBe","UnknownCase","handles empty fields"
-"F14","26","7","CSVWriter / writeCSVFile","handles empty fields","readFile","""output.csv""","readFile ""output.csv""","""Name,Age\nAlice,,\nBob,25\n""","ShouldContain","CollectionCase","handles empty fields"
-"F14","34","7","CSVWriter / CSVData","creates a CSVData instance with correct fields and rows","fields","CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")]","fields (CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")])","[""Name"", ""Age""]","ShouldBe","UnknownCase","creates a CSVData instance with correct fields and rows"
-"F14","34","7","CSVWriter / CSVData","creates a CSVData instance with correct fields and rows","rows","CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")]","rows (CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")])","[(""Alice"", ""30""), (""Bob"", ""25"")]","ShouldBe","UnknownCase","creates a CSVData instance with correct fields and rows"
-"F14","41","7","CSVWriter / CSVData","creates an empty CSVData instance","fields","CSVData [] []","fields (CSVData [] [])","[]","ShouldBe","UnknownCase","creates an empty CSVData instance"
-"F14","41","7","CSVWriter / CSVData","creates an empty CSVData instance","rows","CSVData [] []","rows (CSVData [] [])","[]","ShouldBe","UnknownCase","creates an empty CSVData instance"
-"F14","47","7","CSVWriter / writeCSVFile","writes CSV data to a file with no errors","writeCSVFile","""output.csv"" | CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")]","writeCSVFile ""output.csv""
-  (CSVData [""Name"", ""Age""] [(""Alice"", ""30""), (""Bob"", ""25"")])","()","ShouldBe","UnknownCase","writes CSV data to a file with no errors"
-"F14","53","7","CSVWriter / writeCSVFile","handles errors gracefully","writeFile","""non-existent-file.csv"" | """"","writeFile ""non-existent-file.csv"" """"","(== True)
-  (IOError ""non-existent-file.csv"" ReadError Nothing Nothing)","ShouldThrow","ErrorCase","handles errors gracefully"
-"F14","53","7","CSVWriter / writeCSVFile","handles errors gracefully","handleException","(writeCSVFile ""non-existent-file.csv"" (CSVData [] [])) | (\ _ -> True)","handleException
-  (writeCSVFile ""non-existent-file.csv"" (CSVData [] []))
-  (\ _ -> True)","True","ShouldBe","UnknownCase","handles errors gracefully"
-"F15","10","7","JSON Parsing / Valid JSON strings","parses a simple JSON string","parseJson","""{\""name\"":\""Alice\"",\""age\"":30}""","parseJson ""{\""name\"":\""Alice\"",\""age\"":30}""","Right (Object [""name"" := String ""Alice"", ""age"" := Number 30])","ShouldBe","UnknownCase","parses a simple JSON string"
-"F15","13","7","JSON Parsing / Valid JSON strings","parses a JSON array","parseJson","""[1,2,3]""","parseJson ""[1,2,3]""","Right (Array [Number 1, Number 2, Number 3])","ShouldBe","UnknownCase","parses a JSON array"
-"F15","17","7","JSON Parsing / Invalid JSON strings","returns a ParseError for malformed JSON","parseJson","""invalid json""","parseJson ""invalid json""","isLeft","ShouldSatisfy","PredicateCase","returns a ParseError for malformed JSON"
-"F15","21","5","JSON Serialization","serializes a JSON object","serializeJsonValue","(Object [""name"" := String ""Alice"", ""age"" := Number 30])","serializeJsonValue
-  (Object [""name"" := String ""Alice"", ""age"" := Number 30])","""{\""name\"":\""Alice\"",\""age\"":30}""","ShouldBe","UnknownCase","serializes a JSON object"
-"F15","24","5","JSON Serialization","serializes a JSON array","serializeJsonValue","(Array [Number 1, Number 2, Number 3])","serializeJsonValue (Array [Number 1, Number 2, Number 3])","""[1,2,3]""","ShouldBe","UnknownCase","serializes a JSON array"
-"F15","29","7","JSON Retrieval / Valid JSON objects","retrieves an object property","getObjectProperty","(Object [""name"" := String ""Alice"", ""age"" := Number 30]) | ""name""","getObjectProperty
-  (Object [""name"" := String ""Alice"", ""age"" := Number 30])
-  ""name""","Right (String ""Alice"")","ShouldBe","UnknownCase","retrieves an object property"
-"F15","32","7","JSON Retrieval / Valid JSON objects","returns a MissingKey if the key is missing","getObjectProperty","(Object [""name"" := String ""Alice"", ""age"" := Number 30]) | ""address""","getObjectProperty
-  (Object [""name"" := String ""Alice"", ""age"" := Number 30])
-  ""address""","Left (MissingKey ""address"")","ShouldBe","UnknownCase","returns a MissingKey if the key is missing"
-"F15","36","7","JSON Retrieval / Valid JSON arrays","retrieves an array element","getArrayElement","(Array [Number 1, Number 2, Number 3]) | 1","getArrayElement (Array [Number 1, Number 2, Number 3]) 1","Right (Number 2)","ShouldBe","UnknownCase","retrieves an array element"
-"F15","39","7","JSON Retrieval / Valid JSON arrays","returns an IndexError if the index is out of range","getArrayElement","(Array [Number 1, Number 2, Number 3]) | 3","getArrayElement (Array [Number 1, Number 2, Number 3]) 3","isLeft","ShouldSatisfy","PredicateCase","returns an IndexError if the index is out of range"
-"F15","43","5","JSON Validation","validates a valid JSON string","isValidJson","""{\""name\"":\""Alice\"",\""age\"":30}""","isValidJson ""{\""name\"":\""Alice\"",\""age\"":30}""","True","ShouldBe","UnknownCase","validates a valid JSON string"
-"F15","46","5","JSON Validation","returns False for an invalid JSON string","isValidJson","""invalid json""","isValidJson ""invalid json""","False","ShouldBe","UnknownCase","returns False for an invalid JSON string"
-"F16","9","5","parseJson","should parse a valid JSON string","parseJson","""{}""","parseJson ""{}""","\ x -> x == Right (JsonObject [])","ShouldSatisfy","PredicateCase","should parse a valid JSON string"
-"F16","11","5","parseJson","should parse a valid JSON array","parseJson","""[1, 2, 3]""","parseJson ""[1, 2, 3]""","\ x ->
-  x == Right (JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3])","ShouldSatisfy","PredicateCase","should parse a valid JSON array"
-"F16","13","5","parseJson","should handle basic JSON structures","parseJson","""{\""name\"":\""John\"",\""age\"":30,\""city\"":\""New York\""}""","parseJson ""{\""name\"":\""John\"",\""age\"":30,\""city\"":\""New York\""}""","\ x ->
-  x ==
-    Right
-      (JsonObject
-         [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-          (""city"", JsonString ""New York"")])","ShouldSatisfy","PredicateCase","should handle basic JSON structures"
-"F16","15","5","parseJson","should handle nested structures","parseJson","""{\""people\"":[{\""name\"":\""Alice\"",\""age\"":25},{\""name\"":\""Bob\"",\""age\"":35}]}""","parseJson
-  ""{\""people\"":[{\""name\"":\""Alice\"",\""age\"":25},{\""name\"":\""Bob\"",\""age\"":35}]}""","\ x ->
-  x ==
-    Right
-      (JsonObject
-         [(""people"",
-           JsonArray
-             [JsonObject [(""name"", JsonString ""Alice""), (""age"", JsonNumber 25)],
-              JsonObject [(""name"", JsonString ""Bob""), (""age"", JsonNumber 35)]])])","ShouldSatisfy","PredicateCase","should handle nested structures"
-"F16","19","5","serializeJsonValue","should serialize a JsonObject to a valid JSON string","serializeJsonValue","(JsonObject
-   [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-    (""city"", JsonString ""New York"")])","serializeJsonValue
-  (JsonObject
-     [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-      (""city"", JsonString ""New York"")])","""{\""name\"":\""John\"",\""age\"":30,\""city\"":\""New York\""}""","ShouldBe","UnknownCase","should serialize a JsonObject to a valid JSON string"
-"F16","21","5","serializeJsonValue","should serialize a JsonArray to a valid JSON string","serializeJsonValue","(JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3])","serializeJsonValue
-  (JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3])","""[1,2,3]""","ShouldBe","UnknownCase","should serialize a JsonArray to a valid JSON string"
-"F16","23","5","serializeJsonValue","should handle nested structures","serializeJsonValue","(JsonObject
-   [(""people"",
-     JsonArray
-       [JsonObject [(""name"", JsonString ""Alice""), (""age"", JsonNumber 25)],
-        JsonObject [(""name"", JsonString ""Bob""), (""age"", JsonNumber 35)]])])","serializeJsonValue
-  (JsonObject
-     [(""people"",
-       JsonArray
-         [JsonObject [(""name"", JsonString ""Alice""), (""age"", JsonNumber 25)],
-          JsonObject [(""name"", JsonString ""Bob""), (""age"", JsonNumber 35)]])])","""{\""people\"":[{\""name\"":\""Alice\"",\""age\"":25},{\""name\"":\""Bob\"",\""age\"":35}]}""","ShouldBe","UnknownCase","should handle nested structures"
-"F16","27","5","getObjectProperty","should retrieve the value of a key from an object","getObjectProperty","(JsonObject
-   [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-    (""city"", JsonString ""New York"")]) | ""name""","getObjectProperty
-  (JsonObject
-     [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-      (""city"", JsonString ""New York"")])
-  ""name""","\ x -> x == Right (JsonString ""John"")","ShouldSatisfy","PredicateCase","should retrieve the value of a key from an object"
-"F16","29","5","getObjectProperty","should handle missing keys","getObjectProperty","(JsonObject
-   [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-    (""city"", JsonString ""New York"")]) | ""email""","getObjectProperty
-  (JsonObject
-     [(""name"", JsonString ""John""), (""age"", JsonNumber 30),
-      (""city"", JsonString ""New York"")])
-  ""email""","\ x -> x == Left (MissingKey ""email"")","ShouldSatisfy","PredicateCase","should handle missing keys"
-"F16","31","5","getObjectProperty","should handle nested objects","getObjectProperty","(JsonObject
-   [(""people"",
-     JsonArray
-       [JsonObject [(""name"", JsonString ""Alice""), (""age"", JsonNumber 25)],
-        JsonObject [(""name"", JsonString ""Bob""), (""age"", JsonNumber 35)]])]) | ""people.0.name""","getObjectProperty
-  (JsonObject
-     [(""people"",
-       JsonArray
-         [JsonObject [(""name"", JsonString ""Alice""), (""age"", JsonNumber 25)],
-          JsonObject [(""name"", JsonString ""Bob""), (""age"", JsonNumber 35)]])])
-  ""people.0.name""","\ x -> x == Right (JsonString ""Alice"")","ShouldSatisfy","PredicateCase","should handle nested objects"
-"F16","35","5","getArrayElement","should retrieve an element from an array","getArrayElement","(JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3]) | 1","getArrayElement
-  (JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3])
-  1","\ x -> x == Right (JsonNumber 2)","ShouldSatisfy","PredicateCase","should retrieve an element from an array"
-"F16","37","5","getArrayElement","should handle out-of-range indices","getArrayElement","(JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3]) | 3","getArrayElement
-  (JsonArray [JsonNumber 1, JsonNumber 2, JsonNumber 3])
-  3","\ x -> x == Left (IndexError 3)","ShouldSatisfy","PredicateCase","should handle out-of-range indices"
-"F16","39","5","getArrayElement","should handle nested arrays","getArrayElement","(JsonArray
-   [JsonNumber 1, JsonArray [JsonNumber 2, JsonNumber 3],
-    JsonNumber 4]) | 1","getArrayElement
-  (JsonArray
-     [JsonNumber 1, JsonArray [JsonNumber 2, JsonNumber 3],
-      JsonNumber 4])
-  1","\ x -> x == Right (JsonArray [JsonNumber 2, JsonNumber 3])","ShouldSatisfy","PredicateCase","should handle nested arrays"
-"F16","43","5","isValidJson","should validate a valid JSON string","isValidJson","""{}""","isValidJson ""{}""","True","ShouldBe","UnknownCase","should validate a valid JSON string"
-"F16","45","5","isValidJson","should validate a valid JSON array","isValidJson","""[1, 2, 3]""","isValidJson ""[1, 2, 3]""","True","ShouldBe","UnknownCase","should validate a valid JSON array"
-"F16","47","5","isValidJson","should handle basic JSON structures","isValidJson","""{\""name\"":\""John\"",\""age\"":30,\""city\"":\""New York\""}""","isValidJson ""{\""name\"":\""John\"",\""age\"":30,\""city\"":\""New York\""}""","True","ShouldBe","UnknownCase","should handle basic JSON structures"
-"F16","49","5","isValidJson","should handle nested structures","isValidJson","""{\""people\"":[{\""name\"":\""Alice\"",\""age\"":25},{\""name\"":\""Bob\"",\""age\"":35}]}\""""","isValidJson
-  ""{\""people\"":[{\""name\"":\""Alice\"",\""age\"":25},{\""name\"":\""Bob\"",\""age\"":35}]}\""""","True","ShouldBe","UnknownCase","should handle nested structures"
-"F16","51","5","isValidJson","should validate an invalid JSON string","isValidJson","""Invalid JSON""","isValidJson ""Invalid JSON""","False","ShouldBe","UnknownCase","should validate an invalid JSON string"
-"F17","10","5","parseExpression","parses a valid expression","parseExpression","""1 + 2 * 3""","parseExpression ""1 + 2 * 3""","Right
-  (Expression
-     (Plus (Expression (IntValue 1))
-        (Expression
-           (Times (Expression (IntValue 2)) (Expression (IntValue 3))))))","ShouldBe","UnknownCase","parses a valid expression"
-"F17","13","5","parseExpression","raises an error for malformed expressions","parseExpression","""1 + 2 * 3(""","parseExpression ""1 + 2 * 3(""","anyException","ShouldThrow","ErrorCase","raises an error for malformed expressions"
-"F17","16","5","parseExpression","raises an error for unmatched parentheses","parseExpression","""1 + 2 * 3))""","parseExpression ""1 + 2 * 3))""","anyException","ShouldThrow","ErrorCase","raises an error for unmatched parentheses"
-"F17","19","5","parseExpression","raises an error for division by zero","parseExpression","""1 / 0""","parseExpression ""1 / 0""","anyException","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F17","23","5","evaluateExpression","evaluates a valid expression","evaluateExpression","""1 + 2 * 3""","evaluateExpression ""1 + 2 * 3""","Right 7","ShouldBe","UnknownCase","evaluates a valid expression"
-"F17","26","5","evaluateExpression","raises an error for division by zero","evaluateExpression","""1 / 0""","evaluateExpression ""1 / 0""","anyException","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F17","30","5","evaluate","evaluates a valid expression","evaluate","""1 + 2 * 3""","evaluate ""1 + 2 * 3""","Right 7","ShouldBe","UnknownCase","evaluates a valid expression"
-"F17","33","5","evaluate","raises an error for malformed expressions","evaluate","""1 + 2 * 3(""","evaluate ""1 + 2 * 3(""","anyException","ShouldThrow","ErrorCase","raises an error for malformed expressions"
-"F17","36","5","evaluate","raises an error for unmatched parentheses","evaluate","""1 + 2 * 3))""","evaluate ""1 + 2 * 3))""","anyException","ShouldThrow","ErrorCase","raises an error for unmatched parentheses"
-"F17","39","5","evaluate","raises an error for division by zero","evaluate","""1 / 0""","evaluate ""1 / 0""","anyException","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F18","11","7","parseExpression / Valid expressions","parses a simple expression","parseExpression","""3 + 4""","parseExpression ""3 + 4""","Right (Binary Add (Number 3) (Number 4))","ShouldBe","UnknownCase","parses a simple expression"
-"F18","13","7","parseExpression / Valid expressions","parses an expression with parentheses","parseExpression","""(3 + 4) * 2""","parseExpression ""(3 + 4) * 2""","Right (Binary Mul (Binary Add (Number 3) (Number 4)) (Number 2))","ShouldBe","UnknownCase","parses an expression with parentheses"
-"F18","15","7","parseExpression / Valid expressions","parses an expression with multiple operations","parseExpression","""1 + 2 * 3 - 4 / 2""","parseExpression ""1 + 2 * 3 - 4 / 2""","Right
-  (Binary Minus
-     (Binary Add (Number 1) (Binary Mul (Number 2) (Number 3)))
-     (Binary Div (Number 4) (Number 2)))","ShouldBe","UnknownCase","parses an expression with multiple operations"
-"F18","18","7","parseExpression / Invalid expressions","raises an error for malformed expressions","parseExpression","""3 +""","parseExpression ""3 +""","(== ""Malformed expression"")","ShouldThrow","ErrorCase","raises an error for malformed expressions"
-"F18","20","7","parseExpression / Invalid expressions","raises an error for unmatched parentheses","parseExpression","""(3 + 4""","parseExpression ""(3 + 4""","(== ""Unmatched parentheses"")","ShouldThrow","ErrorCase","raises an error for unmatched parentheses"
-"F18","22","7","parseExpression / Invalid expressions","raises an error for division by zero","parseExpression","""3 / 0""","parseExpression ""3 / 0""","(== ""Division by zero"")","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F18","27","7","evaluateExpression / Valid expressions","evaluates a simple expression","evaluateExpression","""3 + 4""","evaluateExpression ""3 + 4""","Right 7","ShouldBe","UnknownCase","evaluates a simple expression"
-"F18","29","7","evaluateExpression / Valid expressions","evaluates an expression with parentheses","evaluateExpression","""(3 + 4) * 2""","evaluateExpression ""(3 + 4) * 2""","Right 14","ShouldBe","UnknownCase","evaluates an expression with parentheses"
-"F18","31","7","evaluateExpression / Valid expressions","evaluates an expression with multiple operations","evaluateExpression","""1 + 2 * 3 - 4 / 2""","evaluateExpression ""1 + 2 * 3 - 4 / 2""","Right 5","ShouldBe","UnknownCase","evaluates an expression with multiple operations"
-"F18","34","7","evaluateExpression / Invalid expressions","raises an error for malformed expressions","evaluateExpression","""3 +""","evaluateExpression ""3 +""","(== ""Malformed expression"")","ShouldThrow","ErrorCase","raises an error for malformed expressions"
-"F18","36","7","evaluateExpression / Invalid expressions","raises an error for unmatched parentheses","evaluateExpression","""(3 + 4""","evaluateExpression ""(3 + 4""","(== ""Unmatched parentheses"")","ShouldThrow","ErrorCase","raises an error for unmatched parentheses"
-"F18","38","7","evaluateExpression / Invalid expressions","raises an error for division by zero","evaluateExpression","""3 / 0""","evaluateExpression ""3 / 0""","(== ""Division by zero"")","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F19","9","5","parseExpression","parses a simple expression with a single operator","parseExpression","""1 + 2""","parseExpression ""1 + 2""","(\ x ->
-   case x of
-       Right (Expression _ (Operator (+)) [1, 2]) -> True
-       _ -> False)","ShouldSatisfy","PredicateCase","parses a simple expression with a single operator"
-"F19","14","5","parseExpression","parses a simple expression with multiple operators","parseExpression","""1 + 2 * 3""","parseExpression ""1 + 2 * 3""","(\ x ->
-   case x of
-       Right (Expression _ (Operator (*)) [1, 2, 3]) -> True
-       _ -> False)","ShouldSatisfy","PredicateCase","parses a simple expression with multiple operators"
-"F19","19","5","parseExpression","parses an expression with nested parentheses","parseExpression","""(1 + 2) * 3""","parseExpression ""(1 + 2) * 3""","(\ x ->
-   case x of
-       Right
-         (Expression _ (Operator (*))
-            [Expression _ (Operator (+)) [1, 2], 3]) -> True
-       _ -> False)","ShouldSatisfy","PredicateCase","parses an expression with nested parentheses"
-"F19","24","5","parseExpression","parses an expression with a negative number","parseExpression","""-1 + 2""","parseExpression ""-1 + 2""","(\ x ->
-   case x of
-       Right (Expression _ (Operator (+)) [-1, 2]) -> True
-       _ -> False)","ShouldSatisfy","PredicateCase","parses an expression with a negative number"
-"F19","29","5","parseExpression","parses an expression with a zero","parseExpression","""0 + 2""","parseExpression ""0 + 2""","(\ x ->
-   case x of
-       Right (Expression _ (Operator (+)) [0, 2]) -> True
-       _ -> False)","ShouldSatisfy","PredicateCase","parses an expression with a zero"
-"F19","34","5","parseExpression","raises an error for malformed expressions","parseExpression","""1 + 2 + 3""","parseExpression ""1 + 2 + 3""","anyException","ShouldThrow","ErrorCase","raises an error for malformed expressions"
-"F19","37","5","parseExpression","raises an error for unmatched parentheses","parseExpression","""(1 + 2""","parseExpression ""(1 + 2""","anyException","ShouldThrow","ErrorCase","raises an error for unmatched parentheses"
-"F19","40","5","parseExpression","raises an error for division by zero","parseExpression","""1 / 0""","parseExpression ""1 / 0""","anyException","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F19","44","5","evaluateExpression","evaluates a simple expression with a single operator","evaluateExpression","""1 + 2""","evaluateExpression ""1 + 2""","3","ShouldBe","UnknownCase","evaluates a simple expression with a single operator"
-"F19","47","5","evaluateExpression","evaluates a simple expression with multiple operators","evaluateExpression","""1 + 2 * 3""","evaluateExpression ""1 + 2 * 3""","7","ShouldBe","UnknownCase","evaluates a simple expression with multiple operators"
-"F19","50","5","evaluateExpression","evaluates an expression with nested parentheses","evaluateExpression","""(1 + 2) * 3""","evaluateExpression ""(1 + 2) * 3""","9","ShouldBe","UnknownCase","evaluates an expression with nested parentheses"
-"F19","53","5","evaluateExpression","evaluates an expression with a negative number","evaluateExpression","""-1 + 2""","evaluateExpression ""-1 + 2""","1","ShouldBe","UnknownCase","evaluates an expression with a negative number"
-"F19","56","5","evaluateExpression","evaluates an expression with a zero","evaluateExpression","""0 + 2""","evaluateExpression ""0 + 2""","2","ShouldBe","UnknownCase","evaluates an expression with a zero"
-"F19","59","5","evaluateExpression","raises an error for division by zero","evaluateExpression","""1 / 0""","evaluateExpression ""1 / 0""","anyException","ShouldThrow","ErrorCase","raises an error for division by zero"
-"F20","9","5","Transaction functions","should add a new transaction","addTransaction","Transaction{id = ""1"", amount = 100, type' = ""Income"",
-            category = ""Salary"", description = ""Salary received""} | newPersonalFinanceTracker","addTransaction
-  Transaction{id = ""1"", amount = 100, type' = ""Income"",
-              category = ""Salary"", description = ""Salary received""}
-  newPersonalFinanceTracker","tracker{transactions = [transaction]}","ShouldBe","UnknownCase","should add a new transaction"
-"F20","15","5","Transaction functions","should remove a transaction by its identifier","removeTransaction","""2"" | tracker{transactions = [transaction1, transaction2]}","removeTransaction ""2""
-  tracker{transactions = [transaction1, transaction2]}","trackerWithTransactions{transactions = [transaction1]}","ShouldBe","UnknownCase","should remove a transaction by its identifier"
-"F20","23","5","Transaction functions","should list all transactions in the tracker","listTransactions","newPersonalFinanceTracker","listTransactions newPersonalFinanceTracker","[transaction1, transaction2]","ShouldBe","UnknownCase","should list all transactions in the tracker"
-"F20","30","5","Transaction functions","should calculate the current balance","calculateBalance","tracker{transactions = [transaction1, transaction2]}","calculateBalance
-  tracker{transactions = [transaction1, transaction2]}","100 - 50","ShouldBe","UnknownCase","should calculate the current balance"
-"F20","38","5","Transaction functions","should calculate the total amount for each category","calculateCategorySummary","tracker{transactions = [transaction1, transaction2]}","calculateCategorySummary
-  tracker{transactions = [transaction1, transaction2]}","[(""Salary"", 100), (""Groceries"", 50)]","ShouldBe","UnknownCase","should calculate the total amount for each category"
-"F21","9","5","Transaction","should create a new transaction","","""1"" | 100.0 | ""Income"" | ""Salary"" | ""Monthly paycheck""","Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck""","(\ t ->
-   t . id == ""1"" &&
-     t . amount == 100.0 &&
-       t . type' == ""Income"" &&
-         t . category == ""Salary"" && t . description == ""Monthly paycheck"")","ShouldSatisfy","PredicateCase","should create a new transaction"
-"F21","14","5","addTransaction","should add a new transaction","addTransaction","(Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"") | newPersonalFinanceTracker","addTransaction
-  (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-  newPersonalFinanceTracker","(\ t -> length (listTransactions t) == 1)","ShouldSatisfy","PredicateCase","should add a new transaction"
-"F21","20","5","removeTransaction","should remove a transaction by its identifier","removeTransaction","""1"" | addTransaction
-  (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-  (newPersonalFinanceTracker)","removeTransaction ""1""
-  (addTransaction
-     (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-     (newPersonalFinanceTracker))","(\ t -> length (listTransactions t) == 0)","ShouldSatisfy","PredicateCase","should remove a transaction by its identifier"
-"F21","26","5","listTransactions","should list all transactions","listTransactions","addTransaction
-  (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-  (newPersonalFinanceTracker)","listTransactions
-  (addTransaction
-     (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-     (newPersonalFinanceTracker))","[Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck""]","ShouldContain","CollectionCase","should list all transactions"
-"F21","32","5","calculateBalance","should calculate the current balance","calculateBalance","addTransaction
-  (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-  (newPersonalFinanceTracker)","calculateBalance
-  (addTransaction
-     (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-     (newPersonalFinanceTracker))","100.0","ShouldBe","UnknownCase","should calculate the current balance"
-"F21","38","5","calculateCategorySummary","should calculate the total amount for each category","calculateCategorySummary","addTransaction
-  (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-  (newPersonalFinanceTracker)","calculateCategorySummary
-  (addTransaction
-     (Transaction ""1"" 100.0 ""Income"" ""Salary"" ""Monthly paycheck"")
-     (newPersonalFinanceTracker))","[(""Salary"", 100.0)]","ShouldContain","CollectionCase","should calculate the total amount for each category"
-"F22","12","5","addBook","adds a book to the library if it doesn't already exist","addBook","Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True","addBook (Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True)","\ result ->
-  case result of
-      Left _ -> False
-      Right _ -> True","ShouldSatisfy","PredicateCase","adds a book to the library if it doesn't already exist"
-"F22","19","5","listBooks","returns all books in the library","listBooks","","listBooks","\ books -> not (null books)","ShouldSatisfy","PredicateCase","returns all books in the library"
-"F22","23","5","searchByTitle","returns all books with the specified title","searchByTitle","""The Great Gatsby""","searchByTitle ""The Great Gatsby""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True]
-    == 1","ShouldSatisfy","PredicateCase","returns all books with the specified title"
-"F22","23","5","searchByTitle","returns all books with the specified title","searchByTitle","""1984""","searchByTitle ""1984""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True]
-    == 1","ShouldSatisfy","PredicateCase","returns all books with the specified title"
-"F22","23","5","searchByTitle","returns all books with the specified title","searchByTitle","""Brave New World""","searchByTitle ""Brave New World""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True]
-    == 0","ShouldSatisfy","PredicateCase","returns all books with the specified title"
-"F22","30","5","searchByAuthor","returns all books by the specified author","searchByAuthor","""F. Scott Fitzgerald""","searchByAuthor ""F. Scott Fitzgerald""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True,
-     Book 3 ""Brave New World"" ""Aldous Huxley"" True]
-    == 1","ShouldSatisfy","PredicateCase","returns all books by the specified author"
-"F22","30","5","searchByAuthor","returns all books by the specified author","searchByAuthor","""George Orwell""","searchByAuthor ""George Orwell""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True,
-     Book 3 ""Brave New World"" ""Aldous Huxley"" True]
-    == 1","ShouldSatisfy","PredicateCase","returns all books by the specified author"
-"F22","30","5","searchByAuthor","returns all books by the specified author","searchByAuthor","""Aldous Huxley""","searchByAuthor ""Aldous Huxley""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True,
-     Book 3 ""Brave New World"" ""Aldous Huxley"" True]
-    == 1","ShouldSatisfy","PredicateCase","returns all books by the specified author"
-"F22","30","5","searchByAuthor","returns all books by the specified author","searchByAuthor","""J.K. Rowling""","searchByAuthor ""J.K. Rowling""","\ books ->
-  length
-    [Book 1 ""The Great Gatsby"" ""F. Scott Fitzgerald"" True,
-     Book 2 ""1984"" ""George Orwell"" True,
-     Book 3 ""Brave New World"" ""Aldous Huxley"" True]
-    == 0","ShouldSatisfy","PredicateCase","returns all books by the specified author"
-"F22","38","5","borrowBook","changes the availability status of the book to borrowed","borrowBook","1","borrowBook 1","\ result ->
-  case result of
-      Left _ -> False
-      Right book' -> book' . available == False","ShouldSatisfy","PredicateCase","changes the availability status of the book to borrowed"
-"F22","45","5","returnBook","changes the availability status of the book to available","returnBook","1","returnBook 1","\ result ->
-  case result of
-      Left _ -> False
-      Right book' -> book' . available == True","ShouldSatisfy","PredicateCase","changes the availability status of the book to available"
-"F23","9","5","Book Type","should have a unique identifier","","1 | ""Test Book"" | ""John Doe"" | True","Book 1 ""Test Book"" ""John Doe"" True","Book 2 ""Another Test Book"" ""Jane Smith"" False","ShouldNotBe","UnknownCase","should have a unique identifier"
-"F23","15","5","addBook Function","should add a new book to the library","addBook","Book 1 ""Test Book"" ""John Doe"" True | []","addBook (Book 1 ""Test Book"" ""John Doe"" True) []","Right [Book 1 ""Test Book"" ""John Doe"" True]","ShouldReturn","UnknownCase","should add a new book to the library"
-"F23","22","5","addBook Function","should not add a book with the same ID","addBook","Book 1 ""Another Test Book"" ""Jane Smith"" False | [Book 1 ""Test Book"" ""John Doe"" True]","addBook (Book 1 ""Another Test Book"" ""Jane Smith"" False)
-  [Book 1 ""Test Book"" ""John Doe"" True]","Left ""Book already exists""","ShouldReturn","UnknownCase","should not add a book with the same ID"
-"F23","29","5","listBooks Function","should list all books in the library","listBooks","[Book 1 ""Test Book"" ""John Doe"" True,
- Book 2 ""Another Test Book"" ""Jane Smith"" False]","listBooks
-  [Book 1 ""Test Book"" ""John Doe"" True,
-   Book 2 ""Another Test Book"" ""Jane Smith"" False]","[Book 1 ""Test Book"" ""John Doe"" True,
- Book 2 ""Another Test Book"" ""Jane Smith"" False]","ShouldBe","UnknownCase","should list all books in the library"
-"F23","35","5","searchByTitle Function","should return books with the specified title","searchByTitle","""Test Book"" | [Book 1 ""Test Book"" ""John Doe"" True,
- Book 2 ""Another Test Book"" ""Jane Smith"" False]","searchByTitle ""Test Book""
-  [Book 1 ""Test Book"" ""John Doe"" True,
-   Book 2 ""Another Test Book"" ""Jane Smith"" False]","[Book 1 ""Test Book"" ""John Doe"" True]","ShouldBe","UnknownCase","should return books with the specified title"
-"F23","41","5","searchByAuthor Function","should return books by the specified author","searchByAuthor","""John Doe"" | [Book 1 ""Test Book"" ""John Doe"" True,
- Book 2 ""Another Test Book"" ""Jane Smith"" False]","searchByAuthor ""John Doe""
-  [Book 1 ""Test Book"" ""John Doe"" True,
-   Book 2 ""Another Test Book"" ""Jane Smith"" False]","[Book 1 ""Test Book"" ""John Doe"" True]","ShouldBe","UnknownCase","should return books by the specified author"
-"F23","47","5","borrowBook Function","should borrow an available book","borrowBook","1 | [Book 1 ""Test Book"" ""John Doe"" True]","borrowBook 1 [Book 1 ""Test Book"" ""John Doe"" True]","Right (Book 1 ""Test Book"" ""John Doe"" False)","ShouldReturn","UnknownCase","should borrow an available book"
-"F23","52","5","borrowBook Function","should not borrow a book if it's not available","borrowBook","1 | [Book 1 ""Test Book"" ""John Doe"" False]","borrowBook 1 [Book 1 ""Test Book"" ""John Doe"" False]","Left ""Book is not available""","ShouldReturn","UnknownCase","should not borrow a book if it's not available"
-"F23","58","5","returnBook Function","should return a borrowed book","returnBook","1 | [Book 1 ""Test Book"" ""John Doe"" False]","returnBook 1 [Book 1 ""Test Book"" ""John Doe"" False]","Right (Book 1 ""Test Book"" ""John Doe"" True)","ShouldReturn","UnknownCase","should return a borrowed book"
-"F24","9","9","createTask","should add a new task to the task list","createTask","Nothing | Task 1 ""Task 1"" ""Description 1"" False | TaskManager []","createTask Nothing (Task 1 ""Task 1"" ""Description 1"" False)
-  (TaskManager [])","(Right (TaskManager [Task 1 ""Task 1"" ""Description 1"" False]))","ShouldBe","UnknownCase","should add a new task to the task list"
-"F24","15","9","createTask","should not add a task if the identifier already exists","createTask","Nothing | Task 1 ""Task 2"" ""Description 2"" False | TaskManager [Task 1 ""Task 1"" ""Description 1"" False]","createTask Nothing (Task 1 ""Task 2"" ""Description 2"" False)
-  (TaskManager [Task 1 ""Task 1"" ""Description 1"" False])","(Left ""Task identifier already exists"")","ShouldBe","UnknownCase","should not add a task if the identifier already exists"
-"F24","22","9","listTasks","should return all tasks in the task list","listTasks","TaskManager [Task 1 ""Task 1"" ""Description 1"" False]","listTasks (TaskManager [Task 1 ""Task 1"" ""Description 1"" False])","[Task 1 ""Task 1"" ""Description 1"" False]","ShouldBe","UnknownCase","should return all tasks in the task list"
-"F24","28","9","completeTask","should mark a task as completed","completeTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" False] | 1","completeTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" False])
-  1","(TaskManager [Task 1 ""Task 1"" ""Description 1"" True])","ShouldBe","UnknownCase","should mark a task as completed"
-"F24","34","9","reopenTask","should mark a completed task as incomplete","reopenTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" True] | 1","reopenTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" True]) 1","(TaskManager [Task 1 ""Task 1"" ""Description 1"" False])","ShouldBe","UnknownCase","should mark a completed task as incomplete"
-"F24","40","9","deleteTask","should delete a task from the task list","deleteTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" False] | 1","deleteTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" False]) 1","(TaskManager [])","ShouldBe","UnknownCase","should delete a task from the task list"
-"F24","46","9","filterTasksByStatus","should filter tasks by their completion status","filterTasksByStatus","TaskManager
-  [Task 1 ""Task 1"" ""Description 1"" False,
-   Task 2 ""Task 2"" ""Description 2"" True] | True","filterTasksByStatus
-  (TaskManager
-     [Task 1 ""Task 1"" ""Description 1"" False,
-      Task 2 ""Task 2"" ""Description 2"" True])
-  True","[Task 2 ""Task 2"" ""Description 2"" True]","ShouldBe","UnknownCase","should filter tasks by their completion status"
-"F25","9","5","createTask","adds a new task to the task list","createTask","TaskManager [] | Task 1 ""Complete HSpec Test"" ""Test the createTask function"" False","createTask (TaskManager [])
-  (Task 1 ""Complete HSpec Test"" ""Test the createTask function"" False)","(== TaskManager
-      [Task 1 ""Complete HSpec Test"" ""Test the createTask function""
-         False])","ShouldSatisfy","PredicateCase","adds a new task to the task list"
-"F25","15","5","createTask","does not add a task with an existing identifier","createTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" False] | Task 1 ""Task 2"" ""Description 2"" False","createTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" False])
-  (Task 1 ""Task 2"" ""Description 2"" False)","(== TaskManager [Task 1 ""Task 1"" ""Description 1"" False])","ShouldSatisfy","PredicateCase","does not add a task with an existing identifier"
-"F25","21","5","listTasks","returns all tasks in the task list","listTasks","TaskManager
-  [Task 1 ""Task 1"" ""Description 1"" False,
-   Task 2 ""Task 2"" ""Description 2"" True]","listTasks
-  (TaskManager
-     [Task 1 ""Task 1"" ""Description 1"" False,
-      Task 2 ""Task 2"" ""Description 2"" True])","(== [Task 1 ""Task 1"" ""Description 1"" False,
-     Task 2 ""Task 2"" ""Description 2"" True])","ShouldSatisfy","PredicateCase","returns all tasks in the task list"
-"F25","27","5","completeTask","marks a task as completed","completeTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" False] | 1","completeTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" False])
-  1","(== TaskManager [Task 1 ""Task 1"" ""Description 1"" True])","ShouldSatisfy","PredicateCase","marks a task as completed"
-"F25","33","5","reopenTask","marks a completed task as incomplete","reopenTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" True] | 1","reopenTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" True]) 1","(== TaskManager [Task 1 ""Task 1"" ""Description 1"" False])","ShouldSatisfy","PredicateCase","marks a completed task as incomplete"
-"F25","39","5","deleteTask","deletes a task from the task list","deleteTask","TaskManager [Task 1 ""Task 1"" ""Description 1"" False] | 1","deleteTask (TaskManager [Task 1 ""Task 1"" ""Description 1"" False]) 1","(== TaskManager [])","ShouldSatisfy","PredicateCase","deletes a task from the task list"
-"F25","45","5","filterTasksByStatus","filters tasks by their completion status","filterTasksByStatus","TaskManager
-  [Task 1 ""Task 1"" ""Description 1"" False,
-   Task 2 ""Task 2"" ""Description 2"" True] | True","filterTasksByStatus
-  (TaskManager
-     [Task 1 ""Task 1"" ""Description 1"" False,
-      Task 2 ""Task 2"" ""Description 2"" True])
-  True","(== [Task 1 ""Task 1"" ""Description 1"" False])","ShouldSatisfy","PredicateCase","filters tasks by their completion status"
-"F25","45","5","filterTasksByStatus","filters tasks by their completion status","filterTasksByStatus","TaskManager
-  [Task 1 ""Task 1"" ""Description 1"" False,
-   Task 2 ""Task 2"" ""Description 2"" True] | False","filterTasksByStatus
-  (TaskManager
-     [Task 1 ""Task 1"" ""Description 1"" False,
-      Task 2 ""Task 2"" ""Description 2"" True])
-  False","(== [Task 2 ""Task 2"" ""Description 2"" True])","ShouldSatisfy","PredicateCase","filters tasks by their completion status"
-"F26","10","13","isValidMaze / when the maze is valid","returns Right the maze","isValidMaze","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","isValidMaze Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Right Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)})","ShouldSatisfy","PredicateCase","returns Right the maze"
-"F26","14","13","isValidMaze / when the maze is invalid due to a missing start position","returns Left 'Missing start position'","isValidMaze","Maze{rows = 3, cols = 3, start = (0, 2), goal = (2, 2)}","isValidMaze Maze{rows = 3, cols = 3, start = (0, 2), goal = (2, 2)}","(== Left ""Missing start position"")","ShouldSatisfy","PredicateCase","returns Left 'Missing start position'"
-"F26","18","13","isValidMaze / when the maze is invalid due to a missing goal position","returns Left 'Missing goal position'","isValidMaze","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","isValidMaze Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Left ""Missing goal position"")","ShouldSatisfy","PredicateCase","returns Left 'Missing goal position'"
-"F26","24","13","hasPath / when the maze has a path from the start to the goal","returns Right True","hasPath","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","hasPath Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Right True)","ShouldSatisfy","PredicateCase","returns Right True"
-"F26","28","13","hasPath / when the maze does not have a path from the start to the goal","returns Right False","hasPath","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","hasPath Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Right False)","ShouldSatisfy","PredicateCase","returns Right False"
-"F26","34","13","findPath / when the maze has a path from the start to the goal","returns Right the path","findPath","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","findPath Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Right [(0, 0), (0, 1), (0, 2), (1, 2), (2, 2)])","ShouldSatisfy","PredicateCase","returns Right the path"
-"F26","38","13","findPath / when the maze does not have a path from the start to the goal","returns Left 'No path found'","findPath","Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","findPath Maze{rows = 3, cols = 3, start = (0, 0), goal = (2, 2)}","(== Left ""No path found"")","ShouldSatisfy","PredicateCase","returns Left 'No path found'"
-"F27","10","13","MazeSolverLib / isValidMaze","should return Right Maze for valid maze","isValidMaze","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","isValidMaze
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","Right
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","ShouldBe","UnknownCase","should return Right Maze for valid maze"
-"F27","14","13","MazeSolverLib / isValidMaze","should return Left String for invalid maze","isValidMaze","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","isValidMaze
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","Left ""Invalid maze: unreachable goal""","ShouldBe","UnknownCase","should return Left String for invalid maze"
-"F27","19","13","MazeSolverLib / hasPath","should return Right True for maze with path","hasPath","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","hasPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","Right True","ShouldBe","UnknownCase","should return Right True for maze with path"
-"F27","23","13","MazeSolverLib / hasPath","should return Right False for maze without path","hasPath","Maze{width = 3, height = 3, start = (1, 1), goal = (3, 3),
-     grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]}","hasPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (3, 3),
-       grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]}","Right False","ShouldBe","UnknownCase","should return Right False for maze without path"
-"F27","27","13","MazeSolverLib / hasPath","should return Left String for invalid maze","hasPath","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","hasPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","Left ""Invalid maze: unreachable goal""","ShouldBe","UnknownCase","should return Left String for invalid maze"
-"F27","32","13","MazeSolverLib / findPath","should return Right Path for maze with path","findPath","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","findPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}","Right [(1, 1), (1, 2), (2, 2)]","ShouldBe","UnknownCase","should return Right Path for maze with path"
-"F27","36","13","MazeSolverLib / findPath","should return Left String for maze without path","findPath","Maze{width = 3, height = 3, start = (1, 1), goal = (3, 3),
-     grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]}","findPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (3, 3),
-       grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]}","Left ""No path exists""","ShouldBe","UnknownCase","should return Left String for maze without path"
-"F27","40","13","MazeSolverLib / findPath","should return Left String for invalid maze","findPath","Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-     grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","findPath
-  Maze{width = 3, height = 3, start = (1, 1), goal = (2, 2),
-       grid = [[0, 0, 0], [0, 1, 0], [1, 0, 0]]}","Left ""Invalid maze: unreachable goal""","ShouldBe","UnknownCase","should return Left String for invalid maze"
-"F28","10","7","NoteManagerService / createNote","should create a new note","createNote","(Note 1 ""Test Note"" ""This is a test note."")","createNote (Note 1 ""Test Note"" ""This is a test note."")","Note 1 ""Test Note"" ""This is a test note.""","ShouldBe","UnknownCase","should create a new note"
-"F28","15","7","NoteManagerService / getNote","should get a note by its identifier","getNote","1","getNote 1","Right (Note 1 ""Test Note"" ""This is a test note."")","ShouldBe","UnknownCase","should get a note by its identifier"
-"F28","19","7","NoteManagerService / getNote","should return not-found response for a non-existent note","getNote","2","getNote 2","Left ""Note not found""","ShouldBe","UnknownCase","should return not-found response for a non-existent note"
-"F28","23","7","NoteManagerService / listNotes","should return all stored notes","listNotes","","listNotes","(\ notes -> length notes == 2)","ShouldSatisfy","PredicateCase","should return all stored notes"
-"F28","29","7","NoteManagerService / updateNote","should update an existing note","updateNote","1 | Note 1 ""Updated Test Note"" ""This note has been updated.""","updateNote 1
-  (Note 1 ""Updated Test Note"" ""This note has been updated."")","Right (Note 1 ""Updated Test Note"" ""This note has been updated."")","ShouldBe","UnknownCase","should update an existing note"
-"F28","35","7","NoteManagerService / deleteNote","should delete an existing note","deleteNote","1","deleteNote 1","Right ()","ShouldBe","UnknownCase","should delete an existing note"
-"F28","35","7","NoteManagerService / deleteNote","should delete an existing note","getNote","1","getNote 1","Left ""Note not found""","ShouldBe","UnknownCase","should delete an existing note"
-"F29","14","7","NoteManagerService / createNote","creates a new note successfully","createNote","Note ""1"" ""Test Note"" ""This is a test note.""","createNote (Note ""1"" ""Test Note"" ""This is a test note."")","(\ (Right n) -> n == Note ""1"" ""Test Note"" ""This is a test note."")","ShouldSatisfy","PredicateCase","creates a new note successfully"
-"F29","19","7","NoteManagerService / getNote","retrieves an existing note successfully","createNote","Note ""1"" ""Test Note"" ""This is a test note.""","createNote (Note ""1"" ""Test Note"" ""This is a test note."")","Right (Note ""1"" ""Test Note"" ""This is a test note."")","ShouldReturn","UnknownCase","retrieves an existing note successfully"
-"F29","19","7","NoteManagerService / getNote","retrieves an existing note successfully","getNote","1","getNote 1","(\ (Right n) -> n == Note ""1"" ""Test Note"" ""This is a test note."")","ShouldSatisfy","PredicateCase","retrieves an existing note successfully"
-"F29","24","7","NoteManagerService / getNote","returns a not-found response for a non-existent note","getNote","1","getNote 1","(\ (Left e) -> e == ""Note not found"")","ShouldSatisfy","PredicateCase","returns a not-found response for a non-existent note"
-"F29","28","7","NoteManagerService / listNotes","returns all notes","createNote","Note ""1"" ""Test Note 1"" ""This is a test note 1.""","createNote (Note ""1"" ""Test Note 1"" ""This is a test note 1."")","Right (Note ""1"" ""Test Note 1"" ""This is a test note 1."")","ShouldReturn","UnknownCase","returns all notes"
-"F29","28","7","NoteManagerService / listNotes","returns all notes","createNote","Note ""2"" ""Test Note 2"" ""This is a test note 2.""","createNote (Note ""2"" ""Test Note 2"" ""This is a test note 2."")","Right (Note ""2"" ""Test Note 2"" ""This is a test note 2."")","ShouldReturn","UnknownCase","returns all notes"
-"F29","28","7","NoteManagerService / listNotes","returns all notes","listNotes","","listNotes","(\ (Right notes) -> length notes == 2)","ShouldSatisfy","PredicateCase","returns all notes"
-"F29","36","7","NoteManagerService / updateNote","updates an existing note successfully","createNote","Note ""1"" ""Test Note"" ""This is a test note.""","createNote (Note ""1"" ""Test Note"" ""This is a test note."")","Right (Note ""1"" ""Test Note"" ""This is a test note."")","ShouldReturn","UnknownCase","updates an existing note successfully"
-"F29","36","7","NoteManagerService / updateNote","updates an existing note successfully","updateNote","1 | Note ""1"" ""Updated Test Note"" ""This is an updated test note.""","updateNote 1
-  (Note ""1"" ""Updated Test Note"" ""This is an updated test note."")","Right
-  (Note ""1"" ""Updated Test Note"" ""This is an updated test note."")","ShouldReturn","UnknownCase","updates an existing note successfully"
-"F29","36","7","NoteManagerService / updateNote","updates an existing note successfully","getNote","1","getNote 1","(\ (Right n) ->
-   n == Note ""1"" ""Updated Test Note"" ""This is an updated test note."")","ShouldSatisfy","PredicateCase","updates an existing note successfully"
-"F29","44","7","NoteManagerService / deleteNote","deletes an existing note successfully","createNote","Note ""1"" ""Test Note"" ""This is a test note.""","createNote (Note ""1"" ""Test Note"" ""This is a test note."")","Right (Note ""1"" ""Test Note"" ""This is a test note."")","ShouldReturn","UnknownCase","deletes an existing note successfully"
-"F29","44","7","NoteManagerService / deleteNote","deletes an existing note successfully","deleteNote","1","deleteNote 1","Right ()","ShouldReturn","UnknownCase","deletes an existing note successfully"
-"F29","44","7","NoteManagerService / deleteNote","deletes an existing note successfully","getNote","1","getNote 1","(\ (Left e) -> e == ""Note not found"")","ShouldSatisfy","PredicateCase","deletes an existing note successfully"
+F01,9,5,Biblioteca Library Initialization,should initialize an empty library if it does not exist,initializeLibrary,"""test.bib""","initializeLibrary ""test.bib""",(== emptyLibrary),ShouldSatisfy,PredicateCase,should initialize an empty library if it does not exist
+F01,14,5,Biblioteca Library Listing,"should list all entries in the library, preserving multi-line entries",listLibrary,library,listLibrary library,"[""article{test,\nauthor = {John Doe},\ntitle = {Test Article},\njournal = {Journal of Science},\nyear = {2021}\n}""]",ShouldContain,CollectionCase,"should list all entries in the library, preserving multi-line entries"
+F01,21,5,Biblioteca Library Adding Entry,should add a BibTeX entry from a file to the library,listLibrary,library,listLibrary library,"[""article{test,\nauthor = {John Doe},\ntitle = {Test Article},\njournal = {Journal of Science},\nyear = {2021}\n}""]",ShouldContain,CollectionCase,should add a BibTeX entry from a file to the library
+F01,28,5,Biblioteca Library Searching Entry,should search for an entry based on a search term,searchEntry,"""test"" | library","searchEntry ""test"" library",[library],ShouldContain,CollectionCase,should search for an entry based on a search term
+F01,35,5,Biblioteca Library Parsing Entry,should parse a single BibTeX entry from a string,parseEntry,"""article{test,\nauthor = {John Doe},\ntitle = {Test Article},\njournal = {Journal of Science},\nyear = {2021}\n}""","parseEntry
+  ""article{test,\nauthor = {John Doe},\ntitle = {Test Article},\njournal = {Journal of Science},\nyear = {2021}\n}""","(== (Right
+       (Article{entryName = ""test"", entryAuthor = Just ""John Doe"",
+                entryTitle = Just ""Test Article"",
+                entryJournal = Just ""Journal of Science"", entryYear = Just 2021})))",ShouldSatisfy,PredicateCase,should parse a single BibTeX entry from a string
+F02,10,5,initializeLibrary,should initialize an empty file if it does not exist,initializeLibrary,"(""test_library.bib"" `replace` ""test_library"" ""should_not_exist"")","initializeLibrary
+  (""test_library.bib"" `replace` ""test_library"" ""should_not_exist"")",anyException,ShouldThrow,ErrorCase,should initialize an empty file if it does not exist
+F02,16,5,listLibrary,should list all entries in the library,listLibrary,"(""test_library.bib"" `replace` ""test_library"" ""valid_library"")","listLibrary
+  (""test_library.bib"" `replace` ""test_library"" ""valid_library"")",[],ShouldReturn,UnknownCase,should list all entries in the library
+F02,22,5,addEntry,should add a BibTeX entry from a file to the library,addEntry,"""new_entry.bib"" | (Library [])","addEntry ""new_entry.bib"" (Library [])",(Library []),ShouldReturn,UnknownCase,should add a BibTeX entry from a file to the library
+F02,29,5,searchEntry,should search for an entry based on a search term,searchEntry,"""TestEntry"" | (Library [])","searchEntry ""TestEntry"" (Library [])",[],ShouldReturn,UnknownCase,should search for an entry based on a search term
+F02,35,5,parseEntry,should parse a single BibTeX entry from a string,parseEntry,"""@article{Example, title={Example Title}, journal={Example Journal}, year={2021}}""","parseEntry
+  ""@article{Example, title={Example Title}, journal={Example Journal}, year={2021}}""",(== Right (Library [])),ShouldSatisfy,PredicateCase,should parse a single BibTeX entry from a string
+F03,13,7,CsvParser / parseCsvFile,should parse a simple CSV file,parseCsvFile,"""test.csv""","parseCsvFile ""test.csv""",isRight,ShouldSatisfy,PredicateCase,should parse a simple CSV file
+F03,15,7,CsvParser / parseCsvFile,should handle missing values,parseCsvFile,"""test_missing_values.csv""","parseCsvFile ""test_missing_values.csv""",isRight,ShouldSatisfy,PredicateCase,should handle missing values
+F03,17,7,CsvParser / parseCsvFile,should handle invalid file paths,parseCsvFile,"""invalid_file.csv""","parseCsvFile ""invalid_file.csv""",isLeft,ShouldSatisfy,PredicateCase,should handle invalid file paths
+F03,22,7,CsvFilter / filterByDepartment,should filter by department,filterByDepartment,"header | ""Sales"" | rows","filterByDepartment header ""Sales"" rows","[""Sales"", ""Sales""]",ShouldContain,CollectionCase,should filter by department
+F03,29,7,CsvSummary / calculateAverageSalary,should calculate the average salary,calculateAverageSalary,header | rows,calculateAverageSalary header rows,50000,ShouldBe,UnknownCase,should calculate the average salary
+F03,36,7,CsvOutput / writeReportToFile,should write a report to a file,writeReportToFile,"""report.csv"" | header | rows","writeReportToFile ""report.csv"" header rows",isRight,ShouldSatisfy,PredicateCase,should write a report to a file
+F04,10,7,filterByDepartment / when the department name is found in the header,returns the rows where the department name matches,filterByDepartment,"[""Name"", ""Department"", ""Salary""] | ""Sales"" | [[""Alice"", ""Sales"", 60000], [""Bob"", ""Marketing"", 75000],
+ [""Charlie"", ""Sales"", 55000]]","filterByDepartment [""Name"", ""Department"", ""Salary""] ""Sales""
+  [[""Alice"", ""Sales"", 60000], [""Bob"", ""Marketing"", 75000],
+   [""Charlie"", ""Sales"", 55000]]","[[""Alice"", ""Sales"", 60000], [""Charlie"", ""Sales"", 55000]]",ShouldBe,UnknownCase,returns the rows where the department name matches
+F04,16,7,filterByDepartment / when the department name is not found in the header,returns an error message,filterByDepartment,"[""Name"", ""Salary""] | ""Sales"" | [[""Alice"", 60000], [""Bob"", 75000], [""Charlie"", 55000]]","filterByDepartment [""Name"", ""Salary""] ""Sales""
+  [[""Alice"", 60000], [""Bob"", 75000], [""Charlie"", 55000]]","Left ""Department not found in header""",ShouldBe,UnknownCase,returns an error message
+F04,22,7,filterByDepartment / when the department name is empty,returns an error message,filterByDepartment,"[""Name"", ""Department"", ""Salary""] | """" | [[""Alice"", ""Sales"", 60000], [""Bob"", ""Marketing"", 75000],
+ [""Charlie"", ""Sales"", 55000]]","filterByDepartment [""Name"", ""Department"", ""Salary""] """"
+  [[""Alice"", ""Sales"", 60000], [""Bob"", ""Marketing"", 75000],
+   [""Charlie"", ""Sales"", 55000]]","Left ""Empty department name provided""",ShouldBe,UnknownCase,returns an error message
+F05,10,7,writeReportToFile / Given a valid CSV header and rows,should write to file successfully,writeReportToFile,"""test.csv"" | [""Name"", ""Department"", ""Salary""] | [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""]]","writeReportToFile ""test.csv"" [""Name"", ""Department"", ""Salary""]
+  [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""]]",Right True,ShouldBe,UnknownCase,should write to file successfully
+F05,17,7,writeReportToFile / Given a valid CSV header but invalid rows,should not write to file and return error,writeReportToFile,"""test.csv"" | [""Name"", ""Department"", ""Salary""] | [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""],
+ [""Charlie"", ""HR"", ""0""]]","writeReportToFile ""test.csv"" [""Name"", ""Department"", ""Salary""]
+  [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""],
+   [""Charlie"", ""HR"", ""0""]]","Left ""Invalid row: Salary must be greater than zero""",ShouldBe,UnknownCase,should not write to file and return error
+F05,24,7,writeReportToFile / Given an invalid CSV header,should not write to file and return error,writeReportToFile,"""test.csv"" | [""Name"", ""Department"", ""Salary"", ""Invalid""] | [[""Alice"", ""Engineering"", ""100000"", ""10""]]","writeReportToFile ""test.csv""
+  [""Name"", ""Department"", ""Salary"", ""Invalid""]
+  [[""Alice"", ""Engineering"", ""100000"", ""10""]]","Left ""Invalid header: Invalid""",ShouldBe,UnknownCase,should not write to file and return error
+F05,31,7,writeReportToFile / Given a file that already exists,should overwrite the file and return success,writeReportToFile,"""test.csv"" | [""Name"", ""Department"", ""Salary""] | [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""]]","writeReportToFile ""test.csv"" [""Name"", ""Department"", ""Salary""]
+  [[""Alice"", ""Engineering"", ""100000""], [""Bob"", ""Marketing"", ""80000""]]",Right True,ShouldBe,UnknownCase,should overwrite the file and return success
+F06,10,7,parseCsvFile / Given a valid CSV file path,parses the file correctly,parseCsvFile,"""test.csv""","parseCsvFile ""test.csv""","Right (header, rows)",ShouldReturn,UnknownCase,parses the file correctly
+F06,16,7,parseCsvFile / Given an invalid CSV file path,returns an error,parseCsvFile,"""invalid.csv""","parseCsvFile ""invalid.csv""","Left ""Error parsing file""",ShouldReturn,UnknownCase,returns an error
+F06,22,7,validateHeader / Given a valid header,returns True,validateHeader,"[""Name"", ""Position"", ""Salary""]","validateHeader [""Name"", ""Position"", ""Salary""]",TRUE,ShouldReturn,UnknownCase,returns True
+F06,27,7,validateHeader / Given an invalid header,returns False,validateHeader,"[""Name"", ""Position""]","validateHeader [""Name"", ""Position""]",FALSE,ShouldReturn,UnknownCase,returns False
+F06,33,7,validateRow / Given a valid row,returns True,validateRow,"[""Name"", ""Position"", ""Salary""] | [""John Doe"", ""Developer"", ""50000""]","validateRow [""Name"", ""Position"", ""Salary""]
+  [""John Doe"", ""Developer"", ""50000""]",TRUE,ShouldReturn,UnknownCase,returns True
+F06,39,7,validateRow / Given an invalid row,returns False,validateRow,"[""Name"", ""Position"", ""Salary""] | [""John Doe"", ""Developer""]","validateRow [""Name"", ""Position"", ""Salary""]
+  [""John Doe"", ""Developer""]",FALSE,ShouldReturn,UnknownCase,returns False
+F06,46,7,filterByDepartment / Given a valid department and rows,filters correctly,filterByDepartment,"[""Name"", ""Position"", ""Department"", ""Salary""] | ""Engineering"" | [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""Engineering"", ""40000""],
+ [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]","filterByDepartment [""Name"", ""Position"", ""Department"", ""Salary""]
+  ""Engineering""
+  [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+   [""Jane Smith"", ""Designer"", ""Engineering"", ""40000""],
+   [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]","[[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""Engineering"", ""40000""]]",ShouldReturn,UnknownCase,filters correctly
+F06,54,7,filterByDepartment / Given an invalid department,returns an empty list,filterByDepartment,"[""Name"", ""Position"", ""Department"", ""Salary""] | ""Finance"" | [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""Marketing"", ""40000""],
+ [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]","filterByDepartment [""Name"", ""Position"", ""Department"", ""Salary""]
+  ""Finance""
+  [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+   [""Jane Smith"", ""Designer"", ""Marketing"", ""40000""],
+   [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]",[],ShouldReturn,UnknownCase,returns an empty list
+F06,62,7,calculateAverageSalary / Given valid rows,calculates the average correctly,calculateAverageSalary,"[""Name"", ""Position"", ""Department"", ""Salary""] | [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""Engineering"", ""40000""],
+ [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]","calculateAverageSalary [""Name"", ""Position"", ""Department"", ""Salary""]
+  [[""John Doe"", ""Developer"", ""Engineering"", ""50000""],
+   [""Jane Smith"", ""Designer"", ""Engineering"", ""40000""],
+   [""Sam Johnson"", ""Manager"", ""Marketing"", ""60000""]]",Right 50000,ShouldReturn,UnknownCase,calculates the average correctly
+F06,69,7,calculateAverageSalary / Given no rows,returns an error,calculateAverageSalary,"[""Name"", ""Position"", ""Department"", ""Salary""] | []","calculateAverageSalary [""Name"", ""Position"", ""Department"", ""Salary""]
+  []","Left ""No rows to calculate average""",ShouldReturn,UnknownCase,returns an error
+F06,76,7,writeReportToFile / Given a valid header and rows,writes the report correctly,writeReportToFile,"""report.csv"" | [""Name"", ""Position"", ""Salary""] | [[""John Doe"", ""Developer"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""40000""],
+ [""Sam Johnson"", ""Manager"", ""60000""]]","writeReportToFile ""report.csv"" [""Name"", ""Position"", ""Salary""]
+  [[""John Doe"", ""Developer"", ""50000""],
+   [""Jane Smith"", ""Designer"", ""40000""],
+   [""Sam Johnson"", ""Manager"", ""60000""]]",Right True,ShouldReturn,UnknownCase,writes the report correctly
+F06,83,7,writeReportToFile / Given an invalid file path,returns an error,writeReportToFile,"""invalid.csv"" | [""Name"", ""Position"", ""Salary""] | [[""John Doe"", ""Developer"", ""50000""],
+ [""Jane Smith"", ""Designer"", ""40000""],
+ [""Sam Johnson"", ""Manager"", ""60000""]]","writeReportToFile ""invalid.csv"" [""Name"", ""Position"", ""Salary""]
+  [[""John Doe"", ""Developer"", ""50000""],
+   [""Jane Smith"", ""Designer"", ""40000""],
+   [""Sam Johnson"", ""Manager"", ""60000""]]","Left ""Error writing to file""",ShouldReturn,UnknownCase,returns an error
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,

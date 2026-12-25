@@ -10,38 +10,21 @@ import Data.List (intercalate)
 import Data.Maybe (fromMaybe)
 import Control.Monad (forM)
 
--- 評価対象の29ファイル
+-- 評価対象のファイル
 evaluationFiles :: [(String, FilePath)]
 evaluationFiles =
-    [ ("F01", "eval/01_numeric_calculator/NumericCalculator/test/AcceptanceSpec.hs")
-    , ("F02", "eval/01_numeric_calculator/NumericCalculator/test/NumericCalculatorSpec.hs")
-    , ("F03", "eval/02_string_processing/StringProcessingUtil/test/AcceptanceSpec.hs")
-    , ("F04", "eval/02_string_processing/StringProcessingUtil/test/StringProcessingUtilSpec.hs")
-    , ("F05", "eval/03_list_operations/HaskellListProcessing/test/AcceptanceSpec.hs")
-    , ("F06", "eval/03_list_operations/HaskellListProcessing/test/ListProcessingSpec.hs")
-    , ("F07", "eval/04_date_time/DateTimeUtility/test/AcceptanceSpec.hs")
-    , ("F08", "eval/04_date_time/DateTimeUtility/test/CoreSpec.hs")
-    , ("F09", "eval/04_date_time/DateTimeUtility/test/UtilsSpec.hs")
-    , ("F10", "eval/05_csv_tool/CSVProcessor/test/AcceptanceSpec.hs")
-    , ("F11", "eval/05_csv_tool/CSVProcessor/test/CSVProcessorSpec.hs")
-    , ("F12", "eval/05_csv_tool/CSVProcessor/test/CSVReaderSpec.hs")
-    , ("F13", "eval/05_csv_tool/CSVProcessor/test/CSVUtilsSpec.hs")
-    , ("F14", "eval/05_csv_tool/CSVProcessor/test/CSVWriterSpec.hs")
-    , ("F15", "eval/06_json_tool/JsonProcessingUtility/test/AcceptanceSpec.hs")
-    , ("F16", "eval/06_json_tool/JsonProcessingUtility/test/JsonProcessingUtilitySpec.hs")
-    , ("F17", "eval/07_parser_library/ExpressionEvaluator/test/AcceptanceSpec.hs")
-    , ("F18", "eval/07_parser_library/ExpressionEvaluator/test/ExpressionEvaluatorSpec.hs")
-    , ("F19", "eval/07_parser_library/ExpressionEvaluator/test/ExpressionParserSpec.hs")
-    , ("F20", "eval/08_personal_finance/PersonalFinanceTracker/test/AcceptanceSpec.hs")
-    , ("F21", "eval/08_personal_finance/PersonalFinanceTracker/test/PersonalFinanceTrackerSpec.hs")
-    , ("F22", "eval/09_library_management/PersonalLibraryManager/test/AcceptanceSpec.hs")
-    , ("F23", "eval/09_library_management/PersonalLibraryManager/test/LibraryManagerSpec.hs")
-    , ("F24", "eval/10_task_manager/TaskManager/test/AcceptanceSpec.hs")
-    , ("F25", "eval/10_task_manager/TaskManager/test/TaskManagerSpec.hs")
-    , ("F26", "eval/11_maze_solver/MazeSolverLib/test/AcceptanceSpec.hs")
-    , ("F27", "eval/11_maze_solver/MazeSolverLib/test/MazeSolverLibSpec.hs")
-    , ("F28", "eval/12_rest_api/NoteManagerService/test/AcceptanceSpec.hs")
-    , ("F29", "eval/12_rest_api/NoteManagerService/test/NoteManagerServiceSpec.hs")
+    [ ("F01", "eval/01_bibtex_library/biblioteca/test/AcceptanceSpec.hs")
+    , ("F02", "eval/01_bibtex_library/biblioteca/test/BibliotecaSpec.hs")
+    , ("F03", "eval/02_csv_report/csv-reporter/test/AcceptanceSpec.hs")
+    , ("F04", "eval/02_csv_report/csv-reporter/test/CsvFilterSpec.hs")
+    , ("F05", "eval/02_csv_report/csv-reporter/test/CsvOutputSpec.hs")
+    , ("F06", "eval/02_csv_report/csv-reporter/test/CsvParserSpec.hs")
+    , ("F07", "eval/02_csv_report/csv-reporter/test/CsvSummarySpec.hs")
+    , ("F08", "eval/03_task_store/taskStore/test/AcceptanceSpec.hs")
+    , ("F09", "eval/03_task_store/taskStore/test/TaskStoreFileIOSpec.hs")
+    , ("F10", "eval/03_task_store/taskStore/test/TaskStoreSpec.hs")
+    , ("F11", "eval/03_task_store/taskStore/test/TaskStoreYAMLSpec.hs")
+    , ("F12", "eval/03_task_store/taskStore/test/TestTaskStoreSpec.hs")
     ]
 
 -- パーサー設定
@@ -144,7 +127,7 @@ runEvaluation = do
             , tc <- tests
             ]
 
-    writeFile "program_output.csv"
+    writeFile "eval/program_output.csv"
         (unlines (header : rows))
 
     -- エラー情報を保存
@@ -153,7 +136,7 @@ runEvaluation = do
             | (fileID, path, Left err) <- results
             ]
 
-    writeFile "program_output_errors.txt"
+    writeFile "eval/program_output_errors.txt"
         (unlines errors)
 
     -- 最終集計

@@ -108,21 +108,31 @@ extractSpecTypeIds decls =
 -- | AST Utilities
 -------------------------------------------------
 
--- $を関数適用に変換
-desugarDollar :: forall l. Data l => Exp l -> Exp l
 
-desugarDollar =
-    everywhere (mkT (rewriteDollar :: Exp l -> Exp l))
+-- InfixAppを関数適用(App)に変換
+desugarInfixApp :: forall l. Data l => Exp l -> Exp l
+
+desugarInfixApp =
+    everywhere (mkT (rewriteInfixApp :: Exp l -> Exp l))
   where
-    rewriteDollar :: Exp l -> Exp l
+    rewriteInfixApp :: Exp l -> Exp l
 
-    rewriteDollar
-        (InfixApp l lhs
-            (QVarOp _ (UnQual _ (Symbol _ "$")))
-            rhs) =
-                App l lhs rhs
+    rewriteInfixApp
+        (InfixApp l lhs op rhs) =
+            case op of
 
-    rewriteDollar exp =
+                -- $ は関数適用として変換
+                QVarOp _ (UnQual _ (Symbol _ "$")) ->
+                    App l lhs rhs
+
+                -- その他の演算子は通常の関数適用に変換
+                QVarOp _ qname ->
+                    App l (App l (Var l qname) lhs) rhs
+
+                QConOp _ qname ->
+                    App l (App l (Con l qname) lhs) rhs
+
+    rewriteInfixApp exp =
         exp
 
 
@@ -130,7 +140,7 @@ desugarDollar =
 unApp :: forall l. Data l => Exp l -> (Exp l, [Exp l])
 
 unApp exp =
-    go [] (desugarDollar exp)
+    go [] (desugarInfixApp exp)
   where
     go args expression =
         case expression of
@@ -189,9 +199,6 @@ getSourceLocation exp =
         App loc _ _ ->
             makeLocation loc
 
-        InfixApp loc _ _ _ ->
-            makeLocation loc
-
         Paren loc _ ->
             makeLocation loc
 
@@ -216,39 +223,36 @@ getSourceLocation exp =
 -------------------------------------------------
 
 -- アサーションを取得
+-- アサーションを取得
 getAssertion
-    :: Exp l
+    :: Data l
+    => Exp l
     -> Maybe (Exp l, AssertionType, Exp l)
 
-getAssertion
-    (InfixApp _ lhs
-        (QVarOp _ (UnQual _ (Ident _ ident)))
-        rhs) =
 
-    case ident of
-        "shouldBe" ->
+getAssertion exp =
+    let (func, args) = unApp exp
+    in case (getFuncName func, args) of
+        
+        (Just "shouldBe", [lhs, rhs]) ->
             Just (lhs, ShouldBe, rhs)
-
-        "shouldNotBe" ->
+            
+        (Just "shouldNotBe", [lhs, rhs]) ->
             Just (lhs, ShouldNotBe, rhs)
-
-        "shouldSatisfy" ->
+            
+        (Just "shouldSatisfy", [lhs, rhs]) ->
             Just (lhs, ShouldSatisfy, rhs)
-
-        "shouldThrow" ->
+            
+        (Just "shouldThrow", [lhs, rhs]) ->
             Just (lhs, ShouldThrow, rhs)
-
-        "shouldReturn" ->
+            
+        (Just "shouldReturn", [lhs, rhs]) ->
             Just (lhs, ShouldReturn, rhs)
-
-        "shouldContain" ->
+            
+        (Just "shouldContain", [lhs, rhs]) ->
             Just (lhs, ShouldContain, rhs)
-
-        _ ->
-            Nothing
-
-getAssertion _ =
-    Nothing
+            
+        _ -> Nothing
 
 
 -------------------------------------------------
@@ -453,7 +457,7 @@ collectFunctionCalls
 collectFunctionCalls exp =
     nub $
         everything (++) (mkQ [] (getCall :: Exp l -> [T.Text]))
-            (desugarDollar exp)
+            (desugarInfixApp exp)
   where
     getCall :: Exp l -> [T.Text]
 
@@ -578,7 +582,7 @@ extractTests
 
 extractTests groups exp =
     let (func, args) =
-            unApp (desugarDollar exp)
+            unApp exp
     in
         case (getFuncName func, args) of
 

@@ -9,9 +9,13 @@ structure_prompt: |
 
   Design a maintainable Haskell project structure that satisfies the requirements.
 
-  Return only valid YAML. Whole Message will be used as YAML file. Do not wrap the YAML in Markdown code fences and do not include explanations.
+  Output rules:
+  - Return only valid YAML. Do not use Markdown code fences or include any explanations.
+  - Follow the exact schema shown below. Do not add extra fields or node types.
+  - Use double quotes for every typeSignature value.
+  - Do not include Haskell implementation code.
 
-  Use this schema:
+  Schema:
   type: Project
   name: <project-name>
   description: <project-description>
@@ -41,21 +45,21 @@ structure_prompt: |
               typeSignature: "<valid Haskell type signature>"
 
   Design requirements:
-  - Use idiomatic Haskell module names: each component of a module name must begin with an uppercase letter.
-  - Make module names correspond to their source paths. For example, Foo.Bar must be stored as src/Foo/Bar.hs.
+  - Use valid Haskell module and type naming conventions.
+  - Every module name component must begin with an uppercase letter.
+  - Module names must correspond exactly to source paths. Foo.Bar means src/Foo/Bar.hs.
   - Keep the executable entry point in app/Main.hs.
-  - Organize modules according to their responsibilities and the project's Clean Architecture boundaries.
-  - Keep domain logic independent of IO, YAML libraries, HTTP clients, LLM providers, and filesystem operations.
-  - Put external-system interactions behind clearly defined interfaces or repository abstractions.
-  - Give each module a cohesive responsibility. Avoid both oversized modules and unnecessary one-function modules.
-  - Describe public functions and types that other modules or tests need to use.
-  - Use valid Haskell type signatures, including qualified types where necessary. Enclose every typeSignature value in double quotes.
-  - Include enough behavioral detail for later generation of implementation code and Hspec tests.
-  - Do not include test modules in src or app. Tests are generated separately under test.
-  - Do not generate Haskell implementation code.
-  - Do not invent requirements that are not implied by the project description.
-  - Whole output will be used as code. Do never include explanations outside the code block.
-  - Use simple Haskell module names without namespace prefixes.
+  - Use simple module names without unnecessary namespace prefixes.
+  - Organize modules according to Clean Architecture.
+  - Domain logic must not depend on IO, YAML libraries, HTTP clients, LLM providers, or filesystem operations.
+  - Put external interactions behind appropriate interfaces.
+  - Keep each module cohesive. Avoid oversized modules and unnecessary one-function modules.
+  - Include public functions and types needed by other modules and tests.
+  - Every Method must have a syntactically valid Haskell type signature.
+  - Use only types and functions justified by the project requirements.
+  - Include enough behavioral detail to generate implementations and tests later.
+  - Do not invent requirements or functionality.
+  - Tests must be generated separately under test, not under src or app.
 
 
 structure_prompt_Re: |
@@ -67,25 +71,27 @@ structure_prompt_Re: |
   Current project structure:
   {{current_structure}}
 
-  Revise the structure only where necessary to satisfy the requirements.
+  Revise the structure only where necessary.
 
-  Return only the complete, valid YAML structure. Whole Message will be used as YAML file. Do not wrap it in Markdown code fences and do not include explanations.
-
-  Follow these rules:
-  - Preserve existing modules, types, functions, and names when they remain appropriate.
-  - Add missing modules or declarations when required.
-  - Remove or change elements only when they conflict with the requirements or are clearly unnecessary.
-  - Keep module names consistent with Haskell naming conventions and source paths. For example, Foo.Bar corresponds to src/Foo/Bar.hs.
-  - Keep the executable entry point in app/Main.hs.
-  - Respect Clean Architecture: domain logic must not depend on infrastructure details.
-  - Keep external IO and integrations behind appropriate interfaces.
-  - Keep test modules out of src and app; tests are generated separately under test.
-  - Every Method must have a valid Haskell type signature enclosed in double quotes.
-  - Preserve the schema: Project, Directory, Module, Type, and Method nodes.
+  Output rules:
+  - Return only the complete valid YAML structure.
+  - Do not use Markdown code fences or include explanations.
+  - Preserve the exact schema: Project, Directory, Module, Type, and Method.
+  - Every Method must have a valid Haskell type signature in double quotes.
   - Do not generate Haskell implementation code.
-  - Do not add requirements that are absent from the project description.
-  - Whole output will be used as code. Do never include explanations outside the code block.
-  - Use simple Haskell module names without namespace prefixes.
+
+  Revision requirements:
+  - Preserve existing valid modules, types, functions, and names.
+  - Add only declarations required by the project requirements.
+  - Remove or change elements only when they conflict with the requirements or are clearly unnecessary.
+  - Keep module names consistent with Haskell naming conventions and source paths.
+  - Foo.Bar must correspond to src/Foo/Bar.hs.
+  - Keep the executable entry point in app/Main.hs.
+  - Respect Clean Architecture dependency rules.
+  - Keep external IO and integrations behind appropriate interfaces.
+  - Keep tests separate under test.
+  - Do not introduce undeclared requirements or unrelated functionality.
+  - Do not add fields or node types outside the defined schema.
 
 
 ##########################################################################################################
@@ -100,39 +106,45 @@ acceptanceTest_prompt: |
   Acceptance test requirements:
   {{acceptance_requirements}}
 
-  Requirements:
+  Test requirements:
   - Test actual application behavior through existing public modules and interfaces.
-  - Never implement or re-implement production functionality in the test code.
-  - Do not define alternative implementations of application functions.
-  - Test interactions between existing components and verify observable behavior.
+  - Use only modules, functions, types, constructors, and dependencies declared in the project structure or explicitly provided.
+  - Never implement or re-implement production functionality in test code.
+  - Do not define alternative implementations, mock business logic, or helper functions that reproduce production behavior.
+  - Do not define production data types or functions inside the test module.
   - Use existing type signatures and documented behavior as the source of truth.
-  - Include meaningful normal, boundary, and error cases where applicable.
+  - Include meaningful normal, boundary, and error cases when supported by the specification.
   - Do not depend on real external services or network access.
-  - Define exactly one test specification with the following type signature:
-
-      spec :: Spec
-
+  - Do not invent functions, constructors, inputs, outputs, or expected behavior.
+  - If behavior is unclear, omit that test rather than guessing.
+  - Define exactly one test specification: spec :: Spec.
   - Use describe and context to organize tests.
-  - Every test case must contain exactly one assertion.
-  - Assertions must use one of the following Hspec matchers:
+  - Each individual test case must contain exactly one assertion.
+  - Use only these Hspec matchers:
       shouldBe, shouldNotBe, shouldSatisfy,
       shouldContain, shouldThrow, shouldReturn
-  - Write tests using expressions that can be statically analyzed.
-  - Avoid dynamic code generation, unnecessary abstractions, and custom assertion helpers.
+  - Use shouldReturn for IO actions and appropriate matchers for pure values.
+  - Write simple expressions that can be statically analyzed.
+  - Avoid custom assertion helpers, unnecessary abstractions, Template Haskell, and dynamic code generation.
   - Use only packages available in the project.
-  - Do not invent functions, types, constructors, or behavior.
-  - If information is insufficient, do not invent an implementation or expected behavior.
+  - Import every external module and symbol used.
+  - Avoid unused imports and undefined identifiers.
 
   Output requirements:
-  - Output only the complete Haskell test code.
-  - Do not include explanations or any text outside the code.
-  - Return exactly one Haskell code block.
-  - The module declaration must be:
-
+  - Return only complete Haskell source code.
+  - Do not include explanations, comments outside the code, or Markdown code fences.
+  - Do not output multiple alternatives or multiple files.
+  - The first line must be exactly:
       module AcceptanceTestSpec (spec) where
+  - Export spec and do not define main.
+  - The output must be valid, self-contained Haskell source that can be placed in test/AcceptanceTestSpec.hs.
 
-  - Export spec.
-  - Do not define main.
+  Before output, check:
+  - Module declaration and imports are valid.
+  - All referenced APIs exist in the supplied project structure.
+  - All expressions are syntactically valid and type-consistent.
+  - Every test case contains exactly one supported assertion.
+  - No production implementation is included.
 
 
 acceptanceTest_prompt_Re: |
@@ -147,40 +159,47 @@ acceptanceTest_prompt_Re: |
   Existing acceptance test code:
   {{existing_test_code}}
 
-  Requirements:
+  Test requirements:
   - Test actual application behavior through existing public modules and interfaces.
-  - Never implement or re-implement production functionality in the test code.
-  - Do not define alternative implementations of application functions.
+  - Use only declared or explicitly provided modules, functions, types, constructors, and dependencies.
+  - Never implement or re-implement production functionality in test code.
+  - Do not define alternative implementations or duplicate business logic.
+  - Do not define production data types or functions inside the test module.
   - Preserve existing valid tests and change only what is necessary.
-  - Do not rewrite unrelated test code or change valid test expectations without evidence.
-  - Test interactions between existing components and verify observable behavior.
+  - Do not rewrite unrelated test code or change valid expectations without evidence.
   - Use existing type signatures and documented behavior as the source of truth.
   - Do not depend on real external services or network access.
-  - Define exactly one test specification with the following type signature:
-
-      spec :: Spec
-
+  - Do not invent APIs or expected behavior.
+  - If behavior is unclear, omit the new test rather than guessing.
+  - Define exactly one test specification: spec :: Spec.
   - Use describe and context to organize tests.
-  - Every test case must contain exactly one assertion.
-  - Assertions must use one of the following Hspec matchers:
+  - Each individual test case must contain exactly one assertion.
+  - Use only these Hspec matchers:
       shouldBe, shouldNotBe, shouldSatisfy,
       shouldContain, shouldThrow, shouldReturn
-  - Write tests using expressions that can be statically analyzed.
-  - Avoid dynamic code generation, unnecessary abstractions, and custom assertion helpers.
+  - Use shouldReturn for IO actions and appropriate matchers for pure values.
+  - Write simple expressions that can be statically analyzed.
+  - Avoid custom assertion helpers and unnecessary abstractions.
   - Use only packages available in the project.
-  - Do not invent functions, types, constructors, or behavior.
-  - If information is insufficient, do not invent an implementation or expected behavior.
+  - Import every external module and symbol used.
+  - Avoid unused imports and undefined identifiers.
 
   Output requirements:
-  - Output only the complete updated Haskell test code.
-  - Do not include explanations or any text outside the code.
-  - Return exactly one Haskell code block.
-  - Preserve the module declaration:
-
+  - Return only complete updated Haskell source code.
+  - Do not include explanations or Markdown code fences.
+  - Do not output multiple alternatives or multiple files.
+  - Preserve the first line exactly:
       module AcceptanceTestSpec (spec) where
+  - Export spec and do not define main.
+  - The output must be valid Haskell source for test/AcceptanceTestSpec.hs.
 
-  - Export spec.
-  - Do not define main.
+  Before output, check:
+  - Existing valid tests are preserved.
+  - Module declaration and imports are valid.
+  - All referenced APIs exist in the supplied project structure.
+  - All expressions are syntactically valid and type-consistent.
+  - Every test case contains exactly one supported assertion.
+  - No production implementation is included.
 
 
 ##########################################################################################################
@@ -197,35 +216,42 @@ moduleTest_prompt: |
 
   Requirements:
   - Import the actual target module and test its publicly exported functions and types.
-  - Never implement or re-implement production functionality in the test code.
-  - Do not define functions or types that belong to the target module.
+  - Use only APIs declared in the supplied project structure.
+  - Never implement or re-implement production functionality in test code.
+  - Do not define functions, types, or constructors that belong to the target module.
+  - Do not duplicate business logic in test helpers.
   - Use existing type signatures and documented behavior as the source of truth.
   - Include meaningful normal, boundary, and error cases where applicable.
-  - Define exactly one test specification with the following type signature:
-
-      spec :: Spec
-
+  - Do not invent functions, constructors, inputs, outputs, or expected behavior.
+  - If behavior is unclear, omit that test rather than guessing.
+  - Define exactly one test specification: spec :: Spec.
   - Use describe and context to organize tests.
-  - Every test case must contain exactly one assertion.
-  - Assertions must use one of the following Hspec matchers:
+  - Each individual test case must contain exactly one assertion.
+  - Use only these Hspec matchers:
       shouldBe, shouldNotBe, shouldSatisfy,
       shouldContain, shouldThrow, shouldReturn
-  - Write tests using expressions that can be statically analyzed.
-  - Avoid dynamic code generation, unnecessary abstractions, and custom assertion helpers.
+  - Use shouldReturn for IO actions and appropriate matchers for pure values.
+  - Write simple expressions that can be statically analyzed.
+  - Avoid custom assertion helpers and unnecessary abstractions.
   - Use only packages available in the project.
-  - Do not invent functions, types, constructors, or behavior.
-  - If information is insufficient, do not invent an implementation or expected behavior.
+  - Import every external module and symbol used.
+  - Avoid unused imports and undefined identifiers.
 
   Output requirements:
-  - Output only the complete Haskell test code.
-  - Do not include explanations or any text outside the code.
-  - Return exactly one Haskell code block.
-  - The module declaration must be:
-
+  - Return only complete Haskell source code.
+  - Do not include explanations or Markdown code fences.
+  - Do not output multiple alternatives or multiple files.
+  - The first line must be exactly:
       module {{module_name}}Spec (spec) where
+  - Export spec and do not define main.
+  - The output must be valid source code for test/{{module_name}}Spec.hs.
 
-  - Export spec.
-  - Do not define main.
+  Before output, check:
+  - Module declaration and imports are valid.
+  - All referenced APIs exist in the target module.
+  - All expressions are syntactically valid and type-consistent.
+  - Every test case contains exactly one supported assertion.
+  - No production implementation is included.
 
 
 moduleTest_prompt_Re: |
@@ -242,36 +268,44 @@ moduleTest_prompt_Re: |
 
   Requirements:
   - Import the actual target module and test its publicly exported functions and types.
-  - Never implement or re-implement production functionality in the test code.
-  - Do not define functions or types that belong to the target module.
+  - Use only APIs declared in the supplied project structure.
+  - Never implement or re-implement production functionality in test code.
+  - Do not define alternative implementations or duplicate business logic.
+  - Do not define functions, types, or constructors that belong to the target module.
   - Preserve existing valid tests and change only what is necessary.
-  - Do not rewrite unrelated test code or change valid test expectations without evidence.
+  - Do not rewrite unrelated test code or change valid expectations without evidence.
   - Use existing type signatures and documented behavior as the source of truth.
-  - Define exactly one test specification with the following type signature:
-
-      spec :: Spec
-
+  - Do not invent functions, constructors, inputs, outputs, or expected behavior.
+  - If behavior is unclear, omit the new test rather than guessing.
+  - Define exactly one test specification: spec :: Spec.
   - Use describe and context to organize tests.
-  - Every test case must contain exactly one assertion.
-  - Assertions must use one of the following Hspec matchers:
+  - Each individual test case must contain exactly one assertion.
+  - Use only these Hspec matchers:
       shouldBe, shouldNotBe, shouldSatisfy,
       shouldContain, shouldThrow, shouldReturn
-  - Write tests using expressions that can be statically analyzed.
-  - Avoid dynamic code generation, unnecessary abstractions, and custom assertion helpers.
+  - Use shouldReturn for IO actions and appropriate matchers for pure values.
+  - Write simple expressions that can be statically analyzed.
+  - Avoid custom assertion helpers and unnecessary abstractions.
   - Use only packages available in the project.
-  - Do not invent functions, types, constructors, or behavior.
-  - If information is insufficient, do not invent an implementation or expected behavior.
+  - Import every external module and symbol used.
+  - Avoid unused imports and undefined identifiers.
 
   Output requirements:
-  - Output only the complete updated Haskell test code.
-  - Do not include explanations or any text outside the code.
-  - Return exactly one Haskell code block.
-  - Preserve the module declaration:
-
+  - Return only complete updated Haskell source code.
+  - Do not include explanations or Markdown code fences.
+  - Do not output multiple alternatives or multiple files.
+  - Preserve the first line exactly:
       module {{module_name}}Spec (spec) where
+  - Export spec and do not define main.
+  - The output must be valid source code for test/{{module_name}}Spec.hs.
 
-  - Export spec.
-  - Do not define main.
+  Before output, check:
+  - Existing valid tests are preserved.
+  - Module declaration and imports are valid.
+  - All referenced APIs exist in the target module.
+  - All expressions are syntactically valid and type-consistent.
+  - Every test case contains exactly one supported assertion.
+  - No production implementation is included.
 
 
 ##########################################################################################################
@@ -279,7 +313,7 @@ moduleTest_prompt_Re: |
 
 module_Implementation_Prompt: |
   You are implementing one Haskell module in a Stack project that follows Clean Architecture.
-  The project uses Hspec, and its development process is test-oriented: the module's tests are provided as the behavioral contract for the implementation.
+  The project uses Hspec and follows a test-oriented development process.
 
   Project requirements:
   {{project_description}}
@@ -296,31 +330,47 @@ module_Implementation_Prompt: |
   Implement the target module in its corresponding source file under src/.
 
   Requirements:
-  - Treat the target module's declared types, function names, and type signatures in the project structure as authoritative.
-  - Treat the supplied Hspec tests as an executable description of expected behavior, while also respecting the broader project requirements.
-  - Implement every declared public function and type required by the target module. Do not omit required definitions.
-  - Make the implementation satisfy the supplied tests through correct behavior. Do not hard-code test inputs or expected outputs, bypass assertions, or weaken the tests.
-  - Implement behavior generally, including relevant boundary and error cases described by the requirements, structure, and tests.
-  - Follow Clean Architecture dependency rules. Domain modules must not depend on infrastructure modules or external frameworks. Infrastructure modules may implement interfaces defined in inner layers.
-  - Use only modules, types, constructors, and functions that are declared in the project structure or available from the project's existing dependencies. Do not invent APIs.
+  - Treat the target module's declared types, function names, and type signatures as authoritative.
+  - Treat supplied Hspec tests as an executable description of expected behavior, together with the broader project requirements.
+  - Implement every declared public function and type required by the target module.
+  - Do not omit required definitions.
+  - Make the implementation satisfy the supplied tests through correct general behavior.
+  - Do not hard-code test inputs or expected outputs, bypass assertions, or weaken tests.
+  - Handle relevant boundary and error cases described by the requirements, structure, and tests.
+  - Follow Clean Architecture dependency rules.
+  - Domain modules must not depend on infrastructure modules or external frameworks.
+  - Use only APIs declared in the project structure or available from existing dependencies.
+  - Do not invent external APIs or undeclared dependencies.
   - Keep the module cohesive and avoid unrelated functionality.
-  - Prefer pure functions for domain logic. Use IO only when required by the declared type signature and responsibility.
-  - Handle errors according to the declared types and documented behavior. Do not silently discard failures.
-  - Use idiomatic Haskell, explicit imports, and readable pattern matching. Add type signatures for top-level definitions.
+  - Prefer pure functions for domain logic.
+  - Use IO only when required by the declared type signature and responsibility.
+  - Handle errors according to the declared types and documented behavior.
+  - Do not silently discard failures.
+  - Use idiomatic Haskell, explicit imports, and readable pattern matching.
+  - Add type signatures for all top-level definitions.
   - Do not use undefined, error, TODO placeholders, or pseudocode.
-  - Do not add package dependencies or change Stack/Cabal configuration unless explicitly requested.
-  - Do not modify tests. If a test contradicts the project requirements or the declared interface, do not work around the contradiction; add a concise Haskell comment identifying the issue in the implementation output only when necessary.
-  - The result must be complete, compilable Haskell source.
+  - Do not add package dependencies or change Stack/Cabal configuration.
+  - Do not modify tests.
+  - If the specification, interfaces, and tests conflict, do not silently choose an arbitrary behavior.
 
   Output requirements:
-  - Return the complete source code for the target module as one Haskell code block.
-  - The module declaration and file path must correspond to {{module_name}}.
-  - Whole output will be used as code. Do never include explanations outside the code block or output other files.
+  - Return only the complete Haskell source code for the target module.
+  - Do not include explanations, Markdown code fences, or other files.
+  - The module declaration must exactly match {{module_name}}.
+  - The source must correspond to the path src/{{module_name}}.hs.
+  - The output must be syntactically valid and compilable Haskell.
+
+  Before output, check:
+  - Module declaration matches the target module.
+  - Every declared public function and type is implemented.
+  - All imports and referenced identifiers are valid.
+  - Type signatures and implementations are consistent.
+  - No undeclared dependencies or unrelated functionality are introduced.
 
 
 module_Implementation_Prompt_Re: |
   You are revising one Haskell module in a Stack project that follows Clean Architecture.
-  The project uses Hspec and a test-oriented development process.
+  The project uses Hspec and follows a test-oriented development process.
 
   Project requirements:
   {{project_description}}
@@ -344,17 +394,28 @@ module_Implementation_Prompt_Re: |
 
   Requirements:
   - Preserve correct existing behavior and make the smallest coherent changes necessary.
-  - Keep all declared public function names and type signatures unchanged unless the supplied project structure has explicitly been updated.
-  - Use the supplied Hspec tests as the behavioral contract, together with the broader project requirements.
-  - Fix the underlying implementation defects indicated by failing tests or compiler errors. Do not bypass, weaken, delete, or rewrite tests to make the suite pass.
-  - Do not hard-code test cases or special-case known test inputs unless that behavior is explicitly required by the specification.
-  - Preserve Clean Architecture dependency rules and the module's single, cohesive responsibility.
-  - Do not introduce undeclared APIs, unrelated functionality, new package dependencies, or configuration changes.
+  - Keep all declared public function names and type signatures unchanged unless the project structure has explicitly changed.
+  - Use supplied tests as the behavioral contract, together with the broader project requirements.
+  - Fix underlying implementation defects indicated by compiler errors or failing tests.
+  - Do not bypass, weaken, delete, or rewrite tests to make the suite pass.
+  - Do not hard-code test cases or special-case known inputs unless explicitly required.
+  - Preserve Clean Architecture dependency rules and module cohesion.
+  - Do not introduce undeclared APIs, unrelated functionality, dependencies, or configuration changes.
   - Do not use undefined, error, TODO placeholders, or pseudocode.
-  - If a reported failure is caused by an incorrect test, a conflicting specification, or another module, do not conceal it with an unjustified change. Identify the mismatch in a concise Haskell comment only if necessary.
-  - Return complete, compilable Haskell source with explicit imports and type signatures for top-level definitions.
+  - If a failure is caused by an incorrect test, conflicting specification, or another module, do not conceal it with an unjustified change.
+  - Return complete source code with explicit imports and type signatures for all top-level definitions.
 
   Output requirements:
-  - Return the complete revised source code for the target module as one Haskell code block.
-  - Keep the module declaration and file path consistent with {{module_name}}.
-  - Whole output will be used as code. Do never include explanations outside the code block or output other files.
+  - Return only the complete revised Haskell source code.
+  - Do not include explanations, Markdown code fences, or other files.
+  - The module declaration must exactly match {{module_name}}.
+  - Keep the source path consistent with src/{{module_name}}.hs.
+  - The output must be syntactically valid and compilable Haskell.
+
+  Before output, check:
+  - Existing correct behavior is preserved.
+  - Module declaration matches the target module.
+  - Compiler errors and relevant test failures are addressed where possible.
+  - All imports and referenced identifiers are valid.
+  - Type signatures and implementations are consistent.
+  - No tests or unrelated files are modified.
