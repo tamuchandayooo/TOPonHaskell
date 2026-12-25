@@ -1,4 +1,4 @@
-##########################################################################################################
+#########################################################################
 # Prompts for Haskell / Stack project structure generation
 
 structure_prompt: |
@@ -94,7 +94,7 @@ structure_prompt_Re: |
   - Do not add fields or node types outside the defined schema.
 
 
-##########################################################################################################
+#########################################################################
 # Prompts for acceptance-test generation
 
 acceptanceTest_prompt: |
@@ -202,7 +202,7 @@ acceptanceTest_prompt_Re: |
   - No production implementation is included.
 
 
-##########################################################################################################
+#########################################################################
 # Prompts for per-module unit-test generation
 
 moduleTest_prompt: |
@@ -308,7 +308,7 @@ moduleTest_prompt_Re: |
   - No production implementation is included.
 
 
-##########################################################################################################
+#########################################################################
 # Prompts for module implementation generation
 
 module_Implementation_Prompt: |
